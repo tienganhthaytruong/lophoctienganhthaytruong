@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeakUp · Tiếng Anh Thầy Trường</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f38;font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#f3f8f8;--teal:#00796e;--line:#dce7e8}header{background:white;border-bottom:1px solid var(--line)}nav,main{margin:auto;width:min(94%,970px)}nav,.flex,button,.row,.mark,.sound,.controls,.tools,.options{display:flex;align-items:center;gap:10px}nav{height:80px;max-width:1160px;width:92%}.mark{font-weight:800;letter-spacing:-1px;font-size:25px;line-height:1.18}.mark small{display:block;font-size:13px;letter-spacing:0;color:#597079;font-weight:500}.logo{width:44px;height:44px}.grow{flex:1}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}button{justify-content:center;border:0;background:none;font-weight:600;font-size:15px;border-radius:13px;padding:11px 15px;transition:.18s}button:hover{background:#edf5f4;color:var(--teal)}button:disabled,select:disabled{cursor:default;opacity:.52}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ea983c;outline-offset:2px}svg.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.outline,.select{background:white;border:1px solid #d7e3e5}.select{display:flex;align-items:center;position:relative;border-radius:12px}.select>svg{position:absolute;pointer-events:none;color:#33766f;left:14px}.select>svg:last-child{left:auto;right:11px;width:16px;color:#52686e}select{width:100%;appearance:none;border:0;border-radius:12px;padding:11px 35px 11px 43px;font-size:15px;font-weight:600;background:none;text-overflow:ellipsis}
+.options{margin:30px 0 18px;gap:12px}.options .select:first-child{max-width:320px;flex:1}.options>button{color:#086f67;margin-left:auto}
+.card,dialog{background:white;border-radius:26px;overflow:hidden;box-shadow:0 10px 36px #103b4110,0 1px 4px #123a4110;border:1px solid #e3eceb}
+.hero{position:relative;isolation:isolate;text-align:center;padding:28px 20px 55px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:307px;background:linear-gradient(#fff5df,#ffe4b4)}.art{position:absolute;z-index:-1;bottom:0;width:100%;height:100%;left:0}.eyebrow{color:#865315;font-size:13px;text-transform:uppercase;font-weight:750;letter-spacing:1.6px}.eyebrow:before,.eyebrow:after{content:"";display:inline-block;height:1px;width:22px;background:#bf884d;vertical-align:middle;margin:0 10px 4px}h1{font-size:clamp(28px,3.5vw,40px);line-height:1.16;letter-spacing:-1.2px;max-width:620px;text-wrap:balance;margin:14px auto 10px;overflow-wrap:anywhere}#viet{color:#594d3c;margin:0 0 18px;font-size:17px;max-width:660px}#listen{background:#ffffffd9;box-shadow:0 2px 6px #b5885022;border:1px solid #fff;padding:8px 16px;border-radius:25px;font-size:14px}#listen:hover{background:white}
+.studio{padding:20px 24px 24px;text-align:center}.timer{font-size:24px;letter-spacing:1px;font-weight:650;font-variant-numeric:tabular-nums}.sound,.controls,.tools{justify-content:center}.sound{gap:34px;margin:20px 0}.wave{display:flex;align-items:center;gap:4px}.wave:first-child{transform:scaleX(-1)}.wave i{display:block;width:4px;height:var(--h);border-radius:8px;background:#62c6ba;opacity:var(--o);transition:height .1s}
+#mic{border-radius:50%;width:100px;height:100px;background:linear-gradient(145deg,#10ae98,#00796e);box-shadow:0 0 0 9px #e0f6f1,0 0 0 17px #f2fbf9,0 8px 15px #00796e44;color:white}#mic:hover{transform:scale(1.05)}#mic svg{width:43px;height:43px;stroke-width:1.65}.live #mic{background:#db4e42;box-shadow:0 0 0 9px #ffe7e4,0 0 0 17px #fff6f6}.live .timer{color:#c33730}#state{font-size:18px;font-weight:700;margin:24px auto 2px}small,.muted{color:#577079;font-size:14px}.tools{margin-top:19px;gap:12px}.tools button{min-width:148px}.mint{color:#006d61;background:#e6f6f2}.mint:hover{background:#d3f2e9}.bottom{border-top:1px solid var(--line);padding:7px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px}.bottom button{color:#35616a;font-size:14px;padding:10px}.bottom button:last-child{color:var(--teal)}.note{text-align:center;color:#59717a;font-size:13px;margin:17px auto 28px;max-width:780px}.note svg{vertical-align:middle;margin-right:4px;width:16px}
+dialog{padding:24px;width:min(94vw,540px);max-height:90dvh;overflow:auto;color:inherit}dialog::backdrop{background:#0a283d64;backdrop-filter:blur(3px)}h2,h3,p{margin:0 0 12px}h2{font-size:22px;letter-spacing:-.4px}h3{font-size:17px}.row{justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}.row h2,.row h3{margin:0}.row>button{padding:9px}textarea,input{width:100%;padding:13px;border:1px solid #c6d9d9;border-radius:12px;background:#fbfdfd;resize:vertical;margin:7px 0}textarea{min-height:95px;display:block}.primary{background:var(--teal);color:white}.primary:hover{background:#00594e;color:white}.controls{flex-wrap:wrap;margin:14px 0}.entry{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.entry:last-child{border:0}.entry .flex{justify-content:space-between}.entry small{display:block}.wrong{color:#b53430}.good{color:#00734c}.hint{background:#eef9f6;border-radius:14px;padding:14px;margin:12px 0;overflow-wrap:anywhere}.error{color:#9d341f;font-size:15px;margin:12px auto;max-width:540px}.error:empty,#liveText:empty{display:none}#liveText{margin:18px auto 0;max-width:600px;overflow-wrap:anywhere}audio{width:100%}#review{padding:24px max(5%,18px)}[hidden]{display:none!important}#demoTag{font-size:13px;color:#8a4e0b;background:#fff1d5;border-radius:12px;padding:4px 10px}a{color:var(--teal)}#feedback{margin-top:20px}.choice{justify-content:flex-start;text-align:left;width:100%;margin:3px auto}.choice span{margin-left:auto;color:#547279;font-weight:400}details{margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--teal)}details p{margin-top:10px}
+@media(max-width:720px){nav{height:68px;gap:4px}.mark{font-size:21px;gap:7px}.mark small{font-size:12px}.logo{width:38px;height:38px}nav button{padding:10px}nav button span{display:none}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 12px}.options .select:first-child{max-width:none;grid-column:1/3;grid-row:1;margin-right:56px}.options>button{grid-column:2;grid-row:1;justify-self:end;background:white;border:1px solid var(--line);padding:11px}.options>button span{display:none}.select select{font-size:14px;padding:11px 28px 11px 36px}.select>svg{left:10px}.select>svg:last-child{right:7px}.hero{padding:22px 12px 65px;min-height:265px}.art{height:min(56%,150px)}h1{font-size:28px;letter-spacing:-.6px}#viet{font-size:15px;margin-bottom:14px;max-width:88%}.studio{padding:14px 8px 18px}.wave{gap:3px}.wave i{width:3px}.wave i:nth-child(n+15){display:none}.sound{gap:26px}.tools{gap:8px}.tools button{min-width:0;font-size:14px;padding:10px 12px}.bottom{padding:6px}.bottom button{padding:9px 6px;font-size:13px;gap:5px}#mic{width:86px;height:86px}.timer{font-size:21px}.card{border-radius:20px}dialog{padding:18px}.note{font-size:12px}.eyebrow{font-size:12px}}
+@media(max-width:360px){.wave i:nth-child(n+11){display:none}.bottom button{font-size:12px}.tools button{padding:9px}.bottom svg{display:none}}
+
+.voices{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.accent{display:flex;padding:3px;background:#fff9;border:1px solid white;border-radius:24px}.accent button{border-radius:20px;padding:5px 12px;font-size:14px}.accent [aria-pressed=true]{color:white;background:#00796e}#speechHint{max-width:520px;font-size:14px;color:#802c1c;background:#fff9e8;border-radius:10px}#speechHint:not(:empty){margin-top:8px;padding:6px}
+@media(max-width:450px){.voices{gap:5px}.accent button{padding:5px 9px}#listen{padding:8px 10px}}
+main,nav{width:min(95%,1210px);max-width:1210px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,31%,395px);gap:20px;align-items:start}
+#guide{padding:20px 18px;position:sticky;top:10px;max-height:min(850px,96vh);display:flex;flex-direction:column}
+#guide h2{font-size:20px;margin:0;display:flex;align-items:center;gap:9px}
+#list{overflow:auto;scrollbar-width:thin;scrollbar-color:#96c7c1 transparent;flex:1;min-height:120px}
+#list .entry{padding:10px 4px}#list button{padding:10px;color:var(--teal)}
+#stem{margin:12px 0 5px;padding:12px}#stem b{display:block}
+#room{display:none}body.open #room{display:block}body.open #gate{display:none}
+#gate{width:min(430px,94vw);margin:12vh auto;padding:28px}
+#panel{width:min(95vw,830px);padding:24px}
+#tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+#tabs button{padding:9px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
+.fields label{display:block;font-size:14px}
+.fields select{padding:10px;appearance:auto;border:1px solid var(--line)}
+.fields input[type=color]{height:38px;padding:4px}
+#panel .row{gap:6px}#panel .entry{padding:13px 0}#panel .entry p{white-space:pre-wrap}
+#panel button{font-size:14px}#panel a{overflow-wrap:anywhere}
+#notice{position:sticky;bottom:0;background:#fff6dd;color:#673d12;border-radius:10px;padding:10px;margin-top:10px}#notice:empty{display:none}
+#panel .primary{padding:11px 15px}#submitBox{border-top:1px solid var(--line);padding:16px 0}
+#teacher,#logout{padding:10px;color:var(--teal);background:#e5f5f1}
+#identity{text-align:right;font-size:14px}
+.hero h1{font-size:clamp(25px,2.7vw,36px);max-width:72%}
+.hero .art{height:245px}
+#sampleText{white-space:pre-wrap;overflow-wrap:anywhere}
+body{background-size:cover;background-position:center;background-attachment:fixed}
+@media(max-width:1000px){nav button span{display:none}.workspace{grid-template-columns:minmax(0,1fr) 310px;gap:12px}.wave i:nth-child(n+12){display:none}.hero h1{max-width:90%}.hero .art{height:175px}#guide{padding:14px}}
+@media(max-width:800px){nav{height:auto;min-height:62px;flex-wrap:wrap;padding:8px 0;gap:3px}nav button{padding:7px}nav .mark{font-size:19px;max-width:60%;overflow-wrap:anywhere}.mark small{font-size:11px}.logo{width:32px;height:32px}
+.workspace{display:flex;flex-direction:column;align-items:stretch}
+#guide{position:static;max-height:410px;order:1}
+.workspace>section{display:contents}.hero,.studio,#review,.bottom,#msg{background-color:white}.hero{border-radius:18px 18px 0 0;min-height:180px;padding:15px 9px 32px}.hero h1{font-size:23px;margin:8px auto}.hero .art{height:98px}
+#viet{margin-bottom:8px}.studio,#review{margin-top:-12px;border-radius:0 0 18px 18px}.studio{padding:9px}.tools{margin:6px auto 0}.sound{margin:10px 0}.sound #mic{width:64px;height:64px;box-shadow:0 0 0 6px #cef0eb}.sound #mic svg{width:32px}.live .sound #mic{box-shadow:0 0 0 6px #ffe2db}
+#state{margin:10px 0 0;font-size:16px}#hint{font-size:13px}.bottom{order:2;border-radius:15px}#list .entry{padding:6px 0}#stem{padding:7px;margin:6px 0}#guide h2{font-size:17px}
+#panel{padding:16px}.options{margin-top:12px}.studio.live{position:sticky;top:0;z-index:2}#liveText{max-height:65px;overflow:auto}#teacher,#logout{padding:7px;font-size:13px}}
+.workspace{grid-template-columns:minmax(0,1fr) minmax(375px,36%)}
+#guide{max-height:min(780px,96vh);padding:17px 16px}
+#guide #stem{background:none;margin:10px 0 3px;padding:0}
+#bandBar,#guideActions{display:flex;align-items:center;gap:4px}
+#bandBar{background:#edf4f4;padding:4px;border-radius:14px}
+#bandBar button{flex:1;font-size:14px;white-space:nowrap;padding:8px 3px;border-radius:10px}
+#bandBar button[aria-pressed=true]{background:var(--teal);color:white;box-shadow:0 2px 4px #13463618}
+#guideActions{margin:10px 0;gap:8px}
+#guideActions button{flex:1;font-size:14px;padding:8px 3px;gap:6px}
+#list .segment{padding:12px 7px;overflow-wrap:anywhere}
+.segment b{font-size:16px;line-height:1.5;font-weight:600}
+.segment small{font-size:15px;margin-top:4px}
+.part{font-weight:700;font-size:12px;color:var(--teal);margin-bottom:4px}
+.segment mark{background:#ffedb5;color:#754205;border-radius:4px;padding:1px 2px;box-decoration-break:clone}
+.segment.reading{background:#e3f9f3;border-radius:12px}
+.coach{margin:13px 0;background:#f3f8f8;padding:14px;font-size:15px;border-radius:14px}
+.coach p{margin:5px 0}
+@media(max-width:1050px){.workspace{grid-template-columns:minmax(0,1fr) 350px}.wave i:nth-child(n+12){display:none}}
+@media(max-width:800px){#guide{max-height:560px}.studio.live{position:sticky;top:0}.studio.live #hint{display:none}.studio.live .sound{margin:7px auto}.studio.live #mic{width:54px;height:54px}#guideActions button{font-size:13px}}
+
+body:not(.open){min-height:100vh;background:radial-gradient(ellipse at top left,#c5eee5,transparent 55%),linear-gradient(135deg,#eff9f7,#e5edf7);padding:20px}#gate{width:min(470px,100%);margin:8vh auto;padding:36px;border:1px solid #dcebe7;border-radius:28px;box-shadow:0 24px 80px #164b4420;text-align:center}#gate .brandBadge{display:inline-grid;place-items:center;width:68px;height:68px;background:#007d76;color:white;border-radius:22px;font-size:30px;font-weight:800;margin-bottom:14px}#gate .brandName{font-size:13px;letter-spacing:1.5px;font-weight:800;color:#007d76}#gate h2{font-size:28px;margin:14px 0 8px}#gateHint{line-height:1.6;color:#526a70}#sign{display:grid;gap:12px;margin-top:22px}#sign input,#sign button{width:100%;min-height:52px;border-radius:12px;font-size:16px}#gate #role{margin-top:12px;width:100%;border:1px solid #cce0dd;border-radius:12px;padding:12px}#gate .gateFoot{font-size:12px;color:#61777c;margin-top:22px}#targetSelect{width:100%;min-height:42px;padding:8px;border-radius:10px;background:white;border:1px solid #cbdedb}#targetNote{font-size:13px;line-height:1.5;padding:9px 0;color:#526a70}
+@media(max-width:800px){.workspace{display:flex;flex-direction:column}.hero{order:0}.studio{order:1;margin:0;border-radius:16px;position:sticky;top:0;z-index:3;padding:6px}.studio .sound{margin:4px auto}.studio .sound #mic{width:48px;height:48px}.studio .timer{font-size:22px}.studio #hint{display:none}.studio #state{font-size:13px;margin:4px 0}.studio .tools{margin:4px auto}.studio .tools button{padding:5px;font-size:12px}#guide{order:2;max-height:none;position:static;overflow:visible}#guide #list{max-height:none;overflow:visible}#review{order:3;margin:0}.bottom{order:5}#msg{order:4}#gate{margin:4vh auto;padding:24px}.hero{min-height:150px;padding-bottom:18px}.hero .art{height:75px}}
+body:not(.open){background:radial-gradient(circle at 12% 8%,#1b6666,transparent 55%),#102e43;display:grid;place-items:center;min-height:100dvh}
+body.student:not(.open){background:linear-gradient(150deg,#daf6f4,#fff0cd)}
+#gate{margin:0;padding:0;text-align:left;max-width:100%;border:0}
+#gate .banner{position:relative;overflow:hidden;padding:28px;background:#dff7ef;color:#143d41}
+#gate .banner:after{content:"";position:absolute;right:-40px;bottom:-85px;width:200px;height:200px;border:24px solid #00887716;box-shadow:0 0 0 24px #0088770a;border-radius:50%}
+#gate .brandBadge{font-size:24px;letter-spacing:-1px;width:auto;height:auto;padding:10px 16px;border-radius:15px}
+#gate h2{font-size:clamp(22px,5vw,28px);line-height:1.2;margin-bottom:0}
+#gate .inside{padding:24px 28px}
+#gate .gateFoot{line-height:1.6;font-size:14px}
+#sign{margin-top:12px;gap:5px}
+#sign label{font-weight:600}
+#gate.student,.student #gate{border-radius:30px}
+.student #gate .banner{background:#fff0cc;text-align:center}
+.student #gate .brandBadge{background:#155466}
+.student #teacher,.student #desk,.student #sample,#role{display:none!important}
+#desk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 0;background:#123947;border-radius:18px;color:white;padding:14px 18px}
+#desk strong{margin-right:auto}
+#desk button{color:white;background:#ffffff17;font-size:14px}
+#desk button:hover{background:#ffffff35}
+#desk small{color:#b8e2de;display:block}
+.student #identity{text-align:left;padding:12px 14px;background:#dcf3ed;color:#075b50;font-weight:600;border-radius:14px;margin-top:12px}
+#manager .flex{flex-wrap:wrap}
+#manager .entry{min-width:0}
+@media(max-width:800px){
+main{width:96%}
+#desk{padding:8px 10px;gap:5px}#desk strong{flex-basis:100%;font-size:14px}#desk small{display:inline;margin-left:8px;font-size:12px}#desk button{flex:1;padding:8px 4px;font-size:13px}
+.student #identity{padding:6px 10px;margin-top:6px}
+.workspace{display:grid;grid-template-columns:clamp(88px,26vw,145px) minmax(0,1fr);gap:8px;align-items:start}
+.workspace>section{display:contents}
+.workspace .hero{grid-column:1/-1;grid-row:1;border-radius:16px;min-height:0;padding:12px 6px 15px}
+.hero h1{margin:4px auto;font-size:20px;max-width:95%}
+#viet{font-size:14px;margin:4px 0 7px}
+.hero .art{height:64px}
+.workspace #studio{grid-column:1;grid-row:2;position:sticky;top:5px;padding:12px 4px;min-width:0;border-radius:16px;margin:0;max-height:96dvh;overflow:auto}
+#studio .sound{margin:16px auto}#studio .wave{display:none}
+#studio #state{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#studio .tools{margin:12px 0 0}
+#studio .tools #translate{font-size:12px;display:block;line-height:1.3;width:100%;padding:8px 0}
+#translate svg{display:block;margin:0 auto 4px}
+#studio #liveText{font-size:13px;max-height:116px}
+#studio:has(#finishNow) #hint{display:block}
+#finishNow{font-size:12px;padding:6px}
+.workspace #guide{grid-column:2;grid-row:2;position:static;min-width:0;padding:10px 8px;max-height:none;border-radius:16px}
+#guide #list{min-height:110px;max-height:clamp(215px,42dvh,510px);overflow-y:auto;overflow-x:hidden;flex:auto}
+#guide #sideTitle{font-size:16px;gap:5px}
+#guide #stem{margin:7px 0 0}
+#stem label{display:none}
+#stem #targetSelect{font-size:15px;padding:6px 10px;min-height:36px;appearance:auto}
+#targetNote{font-size:13px;padding:4px 0}
+#guideActions{gap:5px;margin:4px 0}
+#guideActions button{padding:7px 1px;font-size:12px;gap:3px}
+#guideActions svg{display:none}
+#list .segment{padding:9px 1px;position:relative}
+#list .segment .part{min-height:28px;display:flex;align-items:center;padding-right:32px}
+#list .segment button{position:absolute;right:0;top:4px;padding:7px}
+#list .segment b{font-size:16px;line-height:1.4}
+#list .segment small{font-size:14px}
+#review,#msg,.bottom{grid-column:1/-1;min-width:0}
+#review{grid-row:2;border-radius:16px}
+.workspace:has(#studio[hidden]) #guide{grid-column:1/-1;grid-row:4}
+#msg{grid-row:3}.bottom{grid-row:5}
+#room nav{gap:2px}#room nav .mark{max-width:48%}
+#room nav .mark small{font-size:10px}
+#room nav button{padding:6px}
+#guide .coach{padding:9px}
+}
+@media(max-width:450px){
+#room nav{min-height:50px;padding:5px 0}
+#room nav .mark small{display:none}
+#room nav .mark{font-size:16px;gap:3px}
+#room nav .mark svg{width:27px}
+#room nav button{padding:5px;font-size:12px}
+#room nav button svg{width:17px}
+#room .options{display:grid;grid-template-columns:minmax(0,1fr) 54px 72px 34px;gap:4px;margin:8px auto}
+#room .options .select,#room .options>button{grid-column:auto;grid-row:auto;margin:0;min-width:0}
+#room .options .select>svg:first-child{display:none}
+#room .options .select>svg:last-child{width:12px;right:4px}
+#room .options select{padding:10px 15px 10px 5px;font-size:13px}
+#room .options>button{padding:8px 6px}
+#guide #targetNote details{margin:0}
+}
+@media(max-width:350px){#room nav .mark svg{display:none}#room nav .mark{font-size:14px}}
+</style><style id="skin"></style></head>
+<body data-entry="auto">
+<div id="gate" class="card"><div class="banner"><div class="brandBadge">SpeakUp</div><div class="brandName">TIẾNG ANH THẦY TRƯỜNG</div><h2 id="gateTitle">SpeakUp</h2></div><div class="inside"><p id="gateHint">Nhập đúng họ tên thầy đã đăng ký.</p><form id="sign"><label for="username" id="fieldName"></label><input id="username" required maxlength="120" placeholder="Họ và tên" aria-label="Họ và tên"><button class="primary" id="enter">Vào luyện nói</button></form><p id="loginError" class="error"></p><button id="role">Giáo viên</button><div class="gateFoot"></div></div></div><div id="room"><header><nav><div class="mark"><svg class="logo" viewBox="0 0 48 48"><path fill="#008877" d="M3 20Q3 3 21 3h7q17 0 17 17v4q0 17-17 17H17L6 47l2-12Q3 31 3 20"/><path stroke="white" stroke-width="3.5" stroke-linecap="round" d="M13 20v4m5-9v14m6-18v22m6-16v10m6-7v4"/></svg><div>Speak<span style="color:#008574">Up</span><small>Tiếng Anh Thầy Trường</small></div></div><div class="grow"></div><button id="testMic" aria-label="Kiểm tra mic" data-i="mic"><span>Kiểm tra mic</span></button><button id="historyBtn" aria-label="Lịch sử" data-i="history"><span>Lịch sử</span></button><button id="help" class="outline" data-i="help" aria-label="Hướng dẫn"><span>Hướng dẫn</span></button><button id="teacher">Giáo viên</button><button id="logout" hidden>Thoát</button></nav></header>
+<main><div id="desk"><strong>Không gian giáo viên<small id="classCount"></small></strong><button id="quickClass">Link học sinh</button><button id="quickWork">Bài nộp</button><button id="quickBank">Kho bài</button></div><div id="identity"></div>
+<div class="options">
+<label class="select" data-i="book"><select id="topic" aria-label="Chủ đề"></select></label>
+<label class="select" data-i="level"><select id="level" aria-label="Trình độ câu hỏi" title="Mức câu hỏi, độc lập với mức bài mẫu"><option>Kids</option><option selected>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+<label class="select" data-i="clock"><select id="limit" aria-label="Thời gian nói"><option value="30">30 giây</option><option value="60" selected>1 phút</option><option value="90">90 giây</option><option value="120">2 phút</option><option value="0">Tự do</option></select></label>
+<button id="next" data-i="shuffle" aria-label="Đổi câu hỏi"><span>Đổi câu hỏi</span></button>
+</div>
+<div class="workspace"><section class="card">
+<div class="hero">
+<svg class="art" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="far" x2="0" y2="1"><stop stop-color="#f8bb80"/><stop offset="1" stop-color="#ffe0a6"/></linearGradient>
+<linearGradient id="near" x2=".2" y2="1"><stop stop-color="#50887c"/><stop offset="1" stop-color="#194d50"/></linearGradient>
+<g id="pine"><path fill="currentColor" d="M0 0l-8 22 4-1-9 18 5-2-10 20 6-2-10 21 20-2v11h4V74l20 2-10-21 6 2L8 37l5 2-9-18 4 1Z"/></g>
+<g id="grove"><use href="#pine" transform="translate(0 7) scale(.9)"/><use href="#pine" x="18"/><use href="#pine" transform="translate(40 26) scale(.7)"/><use href="#pine" transform="translate(54 40) scale(.58)"/></g>
+<g id="cloud" fill="#fffcf2"><path d="M0 20Q5 13 21 14Q26 3 42 8Q61-11 77 11Q93 8 97 17Q116 15 120 20Z"/></g>
+</defs>
+<circle cx="146" cy="156" r="83" fill="#ffcf71" opacity=".17"/><circle cx="146" cy="156" r="67" fill="#ffd684" opacity=".5"/><circle cx="146" cy="156" r="53" fill="#ffb744"/><use href="#cloud" transform="translate(7 127) scale(.94)"/><use href="#cloud" transform="translate(146 164) scale(.72)"/><use href="#cloud" transform="translate(792 104) scale(1.25)"/><use href="#cloud" transform="translate(917 77) scale(.55)"/>
+<path d="M778 88q9-2 13 6 1-9 11-12m12-17q7-1 11 6 2-8 10-10m15 24q6-2 10 4 1-6 7-7" fill="none" stroke="#805338" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="url(#far)" d="M0 146Q37 140 126 199T260 228Q322 226 385 263L514 287 709 243Q822 218 891 174T1000 139V320H0"/>
+<path fill="#edab73" d="M0 164Q63 164 168 232T450 294Q570 242 721 259L1000 194V320H0"/>
+<path fill="#a3b29a" d="M0 193Q50 167 215 260T569 294Q702 285 848 221T1000 172V320H0"/>
+<path fill="#73998a" d="M0 229Q105 221 260 283T623 307Q823 239 1000 221V320H0"/>
+<g color="#528275"><use href="#grove" transform="translate(916 177) scale(.72)"/><use href="#grove" transform="translate(43 185) scale(.79)"/><use href="#grove" transform="translate(755 238) scale(.56)"/></g>
+<g transform="translate(825 191)"><path fill="#94472f" d="M70 5h10v27H70z"/><path fill="#ffe3a5" d="M0 36 27 4l28 33v35H0z"/><path fill="#e3975d" d="M55 36h48v37H55z"/><path fill="#b75332" d="M-7 40 26 0h54l30 40H53L26 9 1 40z"/><path fill="#e77942" d="M26 0h54l30 40H56z"/><path fill="#63443b" d="M18 45h15v26H18zM9 36h7v8H9zM38 36h7v8h-7zM65 48h12v13H65zM86 48h10v13H86z"/><circle cx="26" cy="26" r="5" fill="#905138"/><path d="M75 0q13-12-3-20t8-18" stroke="#fff9de" stroke-width="6" fill="none" opacity=".75"/></g>
+<path fill="url(#near)" d="M0 230Q88 247 143 270T372 320H0M1000 225Q903 256 832 259T628 320h372"/>
+<g color="#33695f"><use href="#grove" transform="translate(14 134) scale(1.39)"/><use href="#grove" transform="translate(118 231) scale(.65)"/><use href="#grove" transform="translate(989 120) scale(-1.48 1.48)"/></g>
+<g color="#194d4d"><use href="#grove" transform="translate(48 203) scale(1.35)"/><use href="#grove" transform="translate(942 225) scale(-1.15 1.15)"/><use href="#pine" transform="translate(798 214) scale(.95)"/></g>
+<path d="M0 272Q35 252 60 283Q83 270 106 297Q144 286 161 309L222 320H0M1000 258Q970 246 955 283Q927 271 914 300Q869 276 843 312L790 320H1000" fill="#113d42"/>
+</svg>
+<div id="label" class="eyebrow"></div><h1 id="question" lang="en"></h1><p id="viet"></p><div class="voices"><div class="accent" role="group" aria-label="Giọng đọc tiếng Anh"><button id="uk" aria-pressed="false" title="Anh – Anh">UK</button><button id="us" aria-pressed="true" title="Anh – Mỹ">US</button></div><button id="listen" data-i="speaker">Nghe câu hỏi</button></div><div id="speechHint" role="status"></div>
+</div>
+<div id="studio" class="studio">
+<div id="timer" class="timer">01:00</div>
+<div class="sound"><div class="wave"></div><button id="mic" aria-label="Bắt đầu ghi âm" data-i="mic"></button><div class="wave"></div></div>
+<div id="state" role="status">Nhấn mic để bắt đầu nói</div>
+<div class="muted" id="hint">Trả lời bằng tiếng Anh, sau đó nhấn dừng để xem nhận xét.</div>
+<div id="liveText" lang="en"></div>
+<div class="tools"><button hidden id="tips" class="mint" data-i="bulb">Gợi ý trả lời</button><button id="translate" class="outline" data-i="translate">Dịch Anh – Việt</button></div>
+</div>
+<div id="review" hidden>
+<div class="row"><h2>Nhận xét bài nói</h2><span id="demoTag">Bài mẫu</span><button class="mint" id="retry" data-i="mic">Nói lại</button></div>
+<audio id="player" controls hidden></audio>
+<div class="row"><small id="duration"></small><a id="save" hidden>Tải bản ghi</a></div>
+<label for="answer"><b>Nội dung trả lời</b></label><textarea id="answer" lang="en" maxlength="5000" placeholder="Nhập lại lời bạn đã nói bằng tiếng Anh…"></textarea>
+<div class="muted">Kiểm tra và sửa nếu máy nghe nhầm, sau đó nhấn chấm lại.</div>
+<div id="feedback" aria-live="polite"></div>
+<div id="submitBox" hidden><p>Bài nộp gồm âm thanh, đề và bản chữ. Chỉ nộp khi bạn đồng ý gửi cho giáo viên.</p><label>Hoặc chọn bản ghi có sẵn (tối đa 6 MB)<input id="attachment" type="file" accept="audio/*"></label><button class="primary" id="sendWork">Nộp bài cho giáo viên</button><p id="receipt" role="status"></p></div><div class="controls"><button class="primary" id="grade">Chấm lại</button><button id="fullTranslate" class="outline">Dịch bài nói</button></div>
+</div>
+<div id="msg" role="status" class="error" style="padding:0 18px;text-align:center"></div>
+<div class="bottom"><button id="manual" data-i="edit">Nhập câu trả lời</button><button id="sample" data-i="play">Thử chấm bài mẫu</button></div>
+</section><aside class="card" id="guide"><h2 id="sideTitle">Câu nói theo chủ đề</h2><div class="hint" id="stem"></div><div id="list"></div></aside></div>
+<div class="note" data-i="lock">Bản ghi chỉ gửi cho giáo viên khi bấm Nộp bài. Trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng giọng nói.</div>
+</main>
+</div><dialog id="panel"><div class="row"><h2>Không gian giáo viên</h2><button id="closePanel">Đóng</button></div><div id="tabs"></div><div id="manager"></div><div id="notice" role="status"></div></dialog><dialog id="modal"><div class="row"><h2 id="title"></h2><button id="closeDlg" data-i="close" aria-label="Đóng"></button></div><div id="body"></div><div id="status" class="error" role="status"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), icons={
+mic:'M8 5a4 4 0 0 1 8 0v7a4 4 0 0 1-8 0ZM4 10v2a8 8 0 0 0 16 0v-2M12 20v3M9 23h6',stop:'M6 5h12q1 0 1 1v12q0 1-1 1H6q-1 0-1-1V6q0-1 1-1Z',close:'M6 6l12 12M6 18 18 6',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.1',history:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2',book:'M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',level:'M4 20v-4m5 4v-8m5 8V8m5 12V4',down:'M6 9l6 6 6-6',shuffle:'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',speaker:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14',bulb:'M9 17q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4Zm1 4h4',translate:'M2 5h12M8 2v3M4 8q3 5 7 7m1-10q-1 8-10 13m10 3 5-12 5 12m-8-4h6',edit:'M15 5l4 4M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1Z',play:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3m-4 5v2'}
+const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'" '+(k==='stop'?'fill="currentColor"':'')+'/></svg>'
+document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.i)))
+document.querySelectorAll('.select').forEach(el=>el.insertAdjacentHTML('beforeend',icon('down')))
+const heights=[18,29,42,19,56,30,16,27,45,34,22,14,26,36,21,11,20,13,8,6]
+document.querySelectorAll('.wave').forEach(el=>el.innerHTML=heights.map((h,i)=>'<i style="--h:'+h+'px;--o:'+(1-i*.043)+'"></i>').join(''))
+const topics=[
+['Thói quen hằng ngày','Daily routine','I usually gets up at six. Then I brush my teeth and I goes to school. I very like my morning routine because it make me happy.',
+'wake up|thức dậy;get up|ra khỏi giường;brush my teeth|đánh răng;wash my face|rửa mặt;make my bed|gấp chăn màn;have breakfast|ăn sáng;go to school|đi học;go to work|đi làm;take my child to school|đưa con đi học;stop by|ghé vào;near my house|gần nhà;every morning|mỗi sáng;manage my time|quản lý thời gian',
+'What time do you get up?|Con dậy lúc mấy giờ?|I get up at…',
+'What do you usually do in the morning?|Bạn thường làm gì vào buổi sáng?|I usually… Then I…',
+'What do you do after breakfast?|Bạn làm gì sau bữa sáng?|After breakfast, I…',
+'How is your weekend different from a weekday?|Cuối tuần của bạn khác ngày thường thế nào?|On weekdays I… but at weekends I…',
+'Which habit helps you get more done, and why?|Thói quen nào giúp bạn làm được nhiều việc hơn? Vì sao?|The habit that helps me most is…',
+'How do routines influence creativity?|Nếp sinh hoạt ảnh hưởng đến sự sáng tạo như thế nào?|While routines can…, they can also…',
+'When does a carefully planned routine become a constraint?|Khi nào một lịch sinh hoạt được lên kế hoạch kỹ lại trở thành ràng buộc?|The distinction hinges on…'],
+['Gia đình','Family','My sister have a dog. She like playing with it after school.',
+'my family|gia đình tôi;spend time together|dành thời gian bên nhau;look after|chăm sóc;get along with|hòa thuận với;share the housework|chia sẻ việc nhà',
+'Who lives with you?|Ai sống cùng con?|I live with…','Who is in your family?|Gia đình bạn có những ai?|There are… people in my family.','What do you do together at home?|Gia đình bạn làm gì cùng nhau ở nhà?|We often…','Describe someone you admire in your family.|Hãy tả người bạn ngưỡng mộ trong gia đình.|I look up to… because…','How do families resolve disagreements?|Các gia đình giải quyết bất đồng ra sao?|One way to resolve conflict is…','How have family roles evolved over time?|Vai trò trong gia đình đã thay đổi thế nào theo thời gian?|Compared with previous generations,…','Should family obligations outweigh personal ambitions?|Bổn phận gia đình có nên được ưu tiên hơn hoài bão cá nhân?|The answer depends on how we define…'],
+['Sở thích','Hobbies','I very like reading books. My friend like reading too.',
+'read books|đọc sách;play football|đá bóng;listen to music|nghe nhạc;in my free time|trong thời gian rảnh;take up a hobby|bắt đầu một sở thích',
+'What do you like to play?|Con thích chơi gì?|I like playing…','What is your favourite hobby?|Bạn thích làm gì nhất?|My favourite hobby is…','When do you have time for your hobby?|Khi nào bạn có thời gian cho sở thích của mình?|I usually find time to…','How did you get into your hobby?|Bạn bắt đầu sở thích này như thế nào?|I first tried it when…','What makes a hobby worth pursuing?|Điều gì khiến một sở thích đáng để theo đuổi?|For me, the real value lies in…','How does turning a hobby into a job affect motivation?|Biến sở thích thành công việc ảnh hưởng đến động lực thế nào?|Once money is involved,…','Can leisure remain meaningful in a culture obsessed with productivity?|Việc thư giãn còn ý nghĩa gì trong một nền văn hóa quá coi trọng năng suất?|One assumption worth questioning is…'],
+['Ăn uống','Food and drink','I like noodles. My mother cook noodles every Sunday. They is delicious.',
+'my favourite food|món ăn yêu thích của tôi;cook dinner|nấu bữa tối;eat out|ăn ngoài;a balanced diet|chế độ ăn cân bằng;local dishes|món ăn địa phương',
+'What fruit do you like?|Con thích quả gì?|I like…','What do you have for breakfast?|Bạn ăn gì vào bữa sáng?|I have… for breakfast.','What dish can you cook?|Bạn có thể nấu món gì?|I can make…','Describe a meal you remember well.|Hãy kể về một bữa ăn bạn nhớ rõ.|I still remember…','Would you rather cook or eat out? Why?|Bạn thích nấu ăn hay ăn ngoài hơn? Vì sao?|I would rather… because…','How does food shape a sense of belonging?|Ẩm thực tạo cảm giác gắn bó với cộng đồng như thế nào?|Sharing a meal can…','Who should decide what counts as authentic cuisine?|Ai nên quyết định thế nào là ẩm thực đích thực?|Authenticity is contested because…'],
+['Du lịch','Travel','Yesterday I go to the beach. It was very beautiful. We was happy.',
+'go on holiday|đi nghỉ;by train|bằng tàu hỏa;visit a museum|tham quan bảo tàng;try local food|thử món địa phương;off the beaten track|ít người biết đến',
+'Do you like the beach?|Con có thích biển không?|Yes, I love…','Where do you want to go?|Bạn muốn đi đâu?|I want to visit…','What do you take on a trip?|Bạn mang gì khi đi du lịch?|I always pack…','Tell me about a trip you enjoyed.|Hãy kể về một chuyến đi bạn thích.|Last year I went to…','What makes a place worth visiting again?|Điều gì khiến một nơi đáng để quay lại?|What draws me back is…','How can cities balance tourism and local needs?|Thành phố có thể cân bằng du lịch và nhu cầu địa phương thế nào?|One possible compromise is…','Is ethical tourism achievable on a large scale?|Có thể phát triển du lịch có trách nhiệm trên quy mô lớn không?|Any credible approach would have to…'],
+['Trường học & giảng dạy','School and teaching','My teacher help me a lot. She always give us time to speak. We likes her lessons.',
+'open your books|mở sách ra;work in pairs|làm việc theo cặp;compare your answers|so sánh đáp án;give feedback|đưa ra nhận xét;raise your hand|giơ tay;ask a question|đặt câu hỏi',
+'What is in your school bag?|Trong cặp của con có gì?|I have a…','What do you like about your class?|Bạn thích điều gì ở lớp mình?|I like…','How do you help someone learn a word?|Bạn giúp người khác học một từ như thế nào?|First I… Then I…','Explain a classroom game to a new student.|Hãy giải thích một trò chơi trong lớp cho học sinh mới.|First, get into pairs. Then…','How would you help a shy learner speak up?|Bạn sẽ giúp học sinh nhút nhát mạnh dạn nói như thế nào?|I would start by…','How can teachers correct errors without disrupting a conversation?|Giáo viên có thể sửa lỗi mà không làm gián đoạn hội thoại thế nào?|One approach I find effective is…','To what extent should assessment shape classroom interaction?|Việc đánh giá nên chi phối tương tác lớp học đến mức nào?|The tension between assessment and spontaneity…']
+]
+const general='I usually|tôi thường;after that|sau đó;first|đầu tiên;then|rồi;because|bởi vì;for example|ví dụ;I think|tôi nghĩ;in my opinion|theo tôi;I like|tôi thích;every day|mỗi ngày;at six|lúc sáu giờ;go to bed|đi ngủ;drink water|uống nước;do exercise|tập thể dục;get dressed|mặc quần áo;have lunch|ăn trưa;in the morning|vào buổi sáng;in the evening|vào buổi tối;do my homework|làm bài tập về nhà;clean the house|dọn nhà;make the bed|dọn giường;take a shower|tắm;go for a walk|đi dạo;a café|một quán cà phê;I usually wake up at six|tôi thường thức dậy lúc sáu giờ;I take my child to school|tôi đưa con đi học;I have breakfast at home|tôi ăn sáng ở nhà;After that, I take my child to school and stop by a café near my house for breakfast.|Sau đó tôi đưa con đi học rồi ghé vào một quán cà phê gần nhà để ăn sáng.'
+const dict=[...topics.map(t=>t[3]),general].join(';').split(';').map(x=>x.split('|')).concat(topics.flatMap(t=>t.slice(4).map(q=>q.split('|').slice(0,2))))
+let custom=null, current,mode='ready',log=[],seconds=0,blobURL='',demo=false
+const topic=$('topic'),level=$('level'),limit=$('limit'),modal=$('modal'),answer=$('answer')
+topics.forEach((t,i)=>topic.add(new Option(t[0],i)));topic.add(new Option('Tự nhập câu hỏi…','custom'))
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const time=n=>[Math.floor(n/60),Math.floor(n%60)].map(x=>String(x).padStart(2,'0')).join(':')
+function tell(s){$(modal.open?'status':'msg').textContent=s}
+let accent='en-US'
+try{if(localStorage.getItem('speakupAccent')==='en-GB')accent='en-GB'}catch{}
+function selectAccent(code,preview){
+ accent=code
+ $('uk').setAttribute('aria-pressed',String(code==='en-GB'))
+ $('us').setAttribute('aria-pressed',String(code==='en-US'))
+ $('speechHint').textContent=''
+ try{localStorage.setItem('speakupAccent',code)}catch{}
+ if(preview)speak($('question').textContent)
+}
+selectAccent(accent,false)
+$('uk').onclick=()=>selectAccent('en-GB',true)
+$('us').onclick=()=>selectAccent('en-US',true)
+window.speechSynthesis?.getVoices()
+function voiceFor(list,lang){
+ const matches=list.filter(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase())
+ const score=v=>/natural|neural|premium|enhanced/i.test(v.name)?3:/google|microsoft/i.test(v.name)?2:1
+ return matches.sort((a,b)=>score(b)-score(a))[0]
+}
+function voiceMessage(message){if(modal.open)tell(message);else $('speechHint').textContent=message}
+function speak(s,lang=accent,sequence=false){
+ if(!sequence)haltGuide()
+ if(lang.startsWith('en'))lang=accent
+ $('speechHint').textContent=''
+ if(modal.open)$('status').textContent=''
+ $('player').pause()
+
+ if(!window.speechSynthesis)return voiceMessage('Máy chưa hỗ trợ đọc văn bản.')
+ speechSynthesis.cancel()
+ const voice=voiceFor(speechSynthesis.getVoices(),lang)
+ if(!voice&&lang.startsWith('en'))return voiceMessage('Chưa tìm thấy giọng '+(lang==='en-GB'?'UK (English United Kingdom)':'US (English United States)')+'. Thử lại sau vài giây hoặc cài giọng tương ứng trên thiết bị rồi mở lại Chrome.')
+ let u=new SpeechSynthesisUtterance(s);if(voice)u.voice=voice;u.lang=lang;u.rate=.9;
+ u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))voiceMessage('Không phát được giọng đọc. Hãy kiểm tra giọng đã cài trên máy.')};speechSynthesis.speak(u);return u
+}
+function show(title,html){haltGuide();$('title').textContent=title;$('body').innerHTML=html;$('status').textContent='';pause();modal.showModal()}
+$('closeDlg').onclick=()=>modal.close()
+function init(){
+ window.speechSynthesis?.cancel()
+ current=topic.value==='custom'?custom:topics[+topic.value]
+ let [q,v]=current[4+level.selectedIndex].split('|')
+ $('label').textContent=current[1];$('question').textContent=q;$('viet').textContent=v
+ $('sample').disabled=!current[2]
+ reset()
+ drawGuide()
+}
+function reset(){
+ $('player').pause();if(blobURL)URL.revokeObjectURL(blobURL);blobURL='';$('player').removeAttribute('src');$('player').hidden=$('save').hidden=true
+ mode='ready';seconds=0;demo=false;answer.value='';$('msg').textContent=$('feedback').textContent=$('liveText').textContent=''
+ $('studio').hidden=false;$('review').hidden=true;$('timer').textContent=time(+limit.value);$('duration').textContent=''
+ $('state').textContent='Nhấn mic để bắt đầu nói';$('hint').textContent='Trả lời bằng tiếng Anh, sau đó nhấn dừng để xem nhận xét.'
+}
+topic.onchange=()=>{
+ if(topic.value!=='custom')return init()
+ let old=topics.indexOf(current);topic.value=old===-1?'custom':String(old)
+ show('Tự nhập câu hỏi','<label>Câu hỏi bằng tiếng Anh<textarea id="customQ" maxlength="230"></textarea></label><label>Nghĩa tiếng Việt (tùy chọn)<input id="customV" maxlength="230"></label><button class="primary" id="use">Luyện câu này</button>')
+ $('use').onclick=()=>{let q=$('customQ').value.replaceAll('|',' ').trim();if(!q)return tell('Hãy nhập câu hỏi.');custom=['Tự chọn','Free speaking','','I think|tôi nghĩ;for example|ví dụ',...Array(7).fill(q+'|'+$('customV').value.replaceAll('|',' ')+'|I think… For example,…')];topic.value='custom';modal.close();init()}
+}
+level.onchange=init;limit.onchange=()=>{if(mode==='ready')$('timer').textContent=time(+limit.value)}
+$('next').onclick=()=>{topic.selectedIndex=(topic.selectedIndex+1)%topics.length;init()}
+$('listen').onclick=()=>speak($('question').textContent)
+$('retry').onclick=()=>{reset();$('mic').focus()}
+$('manual').onclick=()=>{if(mode!=='review')review('',false);answer.focus()}
+$('sample').onclick=()=>{if(mode==='review'&&(blobURL||answer.value.trim())&&!demo&&!confirm('Thay bài hiện tại bằng bài mẫu?'))return;reset();review(current[2],true)}
+function phrases(arr){
+ return arr.map(([en,vi])=>'<div class="entry flex"><div class="grow"><b lang="en">'+esc(en)+'</b><small>'+esc(vi)+'</small></div><button data-read="'+esc(en)+'" aria-label="Nghe tiếng Anh">'+icon('speaker')+'</button></div>').join('')
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-read]');if(b){pause();speak(b.dataset.read,b.dataset.lang||'en-US')}})
+$('tips').onclick=()=>show('Gợi ý trả lời','<div class="hint"><small>Bắt đầu bằng</small><h3>'+esc(current[4+level.selectedIndex].split('|')[2])+'</h3></div><p>'+['Nói một từ hoặc một câu ngắn.','Thử nói thêm một việc bạn làm hoặc một chi tiết cụ thể.','Nối hai ý bằng and, then hoặc because.','Kể thêm một ví dụ từ trải nghiệm của bạn.','Nêu quan điểm, lý do và một ví dụ cụ thể.','Phân tích hai góc nhìn và đưa ra kết luận.','Nêu giả định, xét một ngoại lệ và bảo vệ lập luận.'][level.selectedIndex]+'</p>'+phrases(current[3].split(';').map(x=>x.split('|'))))
+$('historyBtn').onclick=()=>{show('Lịch sử trong phiên','<p class="muted">Chỉ lưu bản chữ đã chấm trong thẻ này, tối đa 20 lượt. Tải lại trang sẽ xóa lịch sử. Bài mẫu không được tính.</p>'+(log.length?log.map(l=>'<div class="entry"><b>'+esc(l.q)+'</b><small>'+l.level+' · '+l.n+' từ · '+l.errors+' chỗ cần xem lại</small>'+esc(l.text)+'</div>').join('')+'<button id="clear" class="outline">Xóa lịch sử</button>':'Chưa có bài nào.'));if($('clear'))$('clear').onclick=()=>{log=[];modal.close()}}
+$('help').onclick=()=>show('Luyện nói cùng SpeakUp','<p><b>Giọng đọc.</b> Chọn mục tiêu CEFR hoặc IELTS ở cột Bài nói mẫu. Mức này chỉ đổi bài mẫu. Nhấn loa để nghe từng câu hoặc Nghe cả bài. Khi nghe, mic sẽ tạm dừng. Nhấn UK (Anh – Anh) hoặc US (Anh – Mỹ) để nghe thử câu hỏi và dùng giọng đó cho cả bài. Giọng phụ thuộc thiết bị.</p><p><b>Bật mic Chrome.</b> Nhấn mic, chọn Cho phép. Nếu bị chặn, mở Cài đặt → Quyền riêng tư và bảo mật → Cài đặt trang web → Micrô. Cho phép trang này và tải lại.</p><p><b>1.</b> Chọn chủ đề, trình độ và thời gian. Câu gợi ý luôn hiện bên cạnh hoặc dưới mic.</p><p><b>2.</b> Nhấn mic, cho phép truy cập và trả lời bằng tiếng Anh. Nhấn dừng khi nói xong. Nếu mở trợ giúp giữa bài, đồng hồ và ghi âm tạm dừng.</p><p><b>3.</b> Nghe lại, sửa chữ máy nhận sai rồi chấm lại. Tải bản ghi trước khi đổi câu hoặc nói lại.</p><p><b>Quyền riêng tư.</b> Bản ghi nộp cho giáo viên được lưu trên Drive của giáo viên. Trình duyệt có thể chuyển giọng nói tới dịch vụ nhận dạng. Không đọc thông tin cá nhân. Nếu mic bị chặn, mở bằng Chrome ở thẻ riêng hoặc nhập câu trả lời.</p><p><b>Phạm vi.</b> Bản demo rà lỗi bằng quy tắc, có thể bỏ sót hoặc gợi ý sai. Không chấm phát âm hay band thi. Trình độ thay đổi đề và gợi ý. Không có API trả phí.</p>')
+const rules=[
+[/\b(I|we|you|they)( (?:usually|often|always|sometimes|never|really))? (gets|wakes|goes|likes|plays|eats|drinks|takes|works|has|does|makes|wants|enjoys|loves|reads|watches|studies|helps|gives)\b/gi,
+(m,p,a,v)=>p+(a||'')+' '+({goes:'go',does:'do',has:'have',studies:'study',watches:'watch'}[v.toLowerCase()]||v.slice(0,-1)),'Với I, we, you, they, động từ thường ở hiện tại đơn dùng dạng nguyên thể.'],
+[/\b(he|she|it|my (?:mother|father|friend|teacher|brother|sister|mom|dad))( (?:usually|often|always|sometimes|never|really))? (get|wake|go|like|play|eat|drink|take|work|have|do|make|want|enjoy|love|read|watch|study|help|give|cook|live|teach)\b/gi,
+(m,p,a,v)=>p+(a||'')+' '+({go:'goes',do:'does',have:'has',study:'studies',watch:'watches',teach:'teaches'}[v.toLowerCase()]||v+'s'),'Chủ ngữ ngôi thứ ba số ít thường cần động từ thêm -s hoặc -es ở hiện tại đơn.'],
+[/\bvery (like|love|enjoy|want)\b/gi,(m,v)=>'really '+v,'Dùng really để nhấn mạnh động từ này.'],
+[/\b(I|we|you|they) (?:is|am|are)\b/gi,(m,p)=>p+(p.toLowerCase()==='i'?' am':' are'),'Dùng I am và you/we/they are.'],
+[/\b(he|she|it) (are|am)\b/gi,(m,p)=>p+' is','Dùng is cho he, she và it.'],
+[/\b(we|they|you) was\b/gi,(m,p)=>p+' were','Ở quá khứ, dùng were với we, they và you.'],
+[/\b(he|she|it) don['’]t\b/gi,(m,p)=>p+" doesn't",'Dùng doesn’t với chủ ngữ ngôi thứ ba số ít.'],
+[/\b(I|we|they|you) doesn['’]t\b/gi,(m,p)=>p+" don't",'Dùng don’t với I, we, they và you.'],
+[/\b(can|must|should|will|could) to (go|play|speak|read|study|learn|visit|eat|help|do)\b/gi,(m,p,v)=>p+' '+v,'Sau động từ khuyết thiếu, bỏ to trước động từ chính.'],
+[/\b(enjoy|enjoys) to (read|play|swim|cook|travel|watch|learn|listen)\b/gi,(m,p,v)=>p+' '+v+(v==='swim'?'ming':'ing'),'Sau enjoy dùng động từ dạng V-ing.'],
+[/\b(want|wants|need|needs) (go|learn|visit|eat|play|buy|help|improve|speak)\b/gi,(m,p,v)=>p+' to '+v,'Dùng want/need + to + động từ.'],
+[/\b(yesterday I) (go|eat|see|take|have|wake|buy|meet|play|visit)\b/gi,(m,p,v)=>p+' '+({go:'went',eat:'ate',see:'saw',take:'took',have:'had',wake:'woke',buy:'bought',meet:'met',play:'played',visit:'visited'}[v.toLowerCase()]),'Yesterday chỉ thời gian đã qua. Hãy kiểm tra thì quá khứ đơn.'],
+[/\bby my (motorbike|bike|car|bicycle)\b/gi,(m,p)=>'by '+p,'Khi nói cách di chuyển, dùng by + phương tiện.'],
+[/\b(every|each) (mornings|evenings|days|weeks|years)\b/gi,m=>m.slice(0,-1),'Sau every hoặc each, dùng danh từ số ít.'],
+[/\b(an) (university|uniform|book|dog|cat|car)\b/gi,(m,p,v)=>'a '+v,'Dùng a trước âm phụ âm.'],
+[/\ba (apple|orange|egg|hour|elephant)\b/gi,(m,v)=>'an '+v,'Dùng an trước âm nguyên âm.'],
+[/\b(in|on) (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/gi,(m,p,v)=>'on '+v,'Dùng on trước thứ trong tuần.'],
+[/\bgo to home\b/gi,()=>'go home','Home ở đây là trạng từ chỉ nơi chốn, không cần to.'],
+[/\b(he|she|it|I|we|they|you) (?:am|is|are) (agree|like|want|know|understand)\b/gi,(m,p,v)=>p+' '+v+(/^(he|she|it)$/i.test(p)?'s':''),'Đây là động từ chính, không cần thêm be.']
+]
+function analyze(t){
+ let issues=[],fixed=t
+ for(let [re,fn,reason] of rules)fixed=fixed.replace(re,(...args)=>{
+ let src=args[0],to=fn(...args)
+ if(src[0]===src[0].toUpperCase())to=to[0].toUpperCase()+to.slice(1)
+ if(to.toLowerCase()!==src.toLowerCase()){issues.push({src,to,reason});return to}return src})
+ return {issues,fixed,n:(t.match(/[a-z]+(?:['’-][a-z]+)*/gi)||[]).length}
+}
+function grade(){
+ let text=answer.value.trim(),{issues,fixed,n}=analyze(text)
+ if(!n){$('feedback').textContent='Cần bản chữ tiếng Anh để chấm. Hãy nhập câu trả lời hoặc nói lại.';return}
+ let target=[1,5,10,18,25,35,45][level.selectedIndex],linked=/\b(because|and|but|then|however|although|so|while|since|for example|after that|whereas|also)\b/i.test(text)
+ let tip=n<target?'Thử mở rộng thành ít nhất '+target+' từ bằng một chi tiết cụ thể.':level.selectedIndex>1&&!linked?'Hãy nối hai ý bằng “because” để nêu lý do hoặc “then” để kể việc tiếp theo.':level.selectedIndex<3?'Thử nói lại mà không nhìn bản chữ. Thêm một chi tiết về thời gian hoặc địa điểm.':'Hãy bổ sung một ví dụ thực tế và giải thích vì sao ví dụ ấy quan trọng.'
+ let result='<div class="row"><h3>'+n+' từ · '+(issues.length?issues.length+' chỗ cần xem lại':'Chưa phát hiện lỗi theo mẫu')+'</h3></div>'
+ result+=issues.slice(0,20).map(i=>'<div class="entry"><del class="wrong">'+esc(i.src)+'</del> &nbsp; <strong class="good">'+esc(i.to)+'</strong><small>'+i.reason+'</small></div>').join('')
+ if(issues.length)result+='<div class="hint"><b>Thử nói lại như sau</b><div class="flex"><span class="grow" lang="en">'+esc(fixed)+'</span><button data-read="'+esc(fixed)+'" aria-label="Nghe câu sửa">'+icon('speaker')+'</button></div></div>'
+ result+='<p>'+tip+'</p><small>Rà lỗi ngữ pháp bằng quy tắc trên bản chữ. Có thể bỏ sót hoặc hiểu sai ngữ cảnh. Chưa đánh giá phát âm, nội dung hay band thi.</small>'
+ const found=[...new Set([...text.matchAll(linkRE)].map(m=>m[0].toLowerCase()))]
+ const repeated=found.find(w=>['then','and then','first','next','finally'].includes(w)&&text.toLowerCase().split(new RegExp('\\b'+w+'\\b','g')).length>=4)
+ result+='<div class="coach"><b>Liên kết ý · '+bands[band]+'</b><p>'+(found.length?'Cụm nối nhận ra trong bản chữ: '+found.slice(0,10).map(esc).join(', ')+'.':'Chưa thấy cụm nối quen thuộc trong bản chữ. Với câu trả lời ngắn, bạn có thể đi thẳng vào ý chính.')+'</p>'+(repeated?'Bạn lặp “'+esc(repeated)+'” nhiều lần. Thử gộp hai việc bằng “while” nếu chúng diễn ra cùng lúc.':band<2?'Thử thêm một lý do bằng “because” nếu phù hợp.':'Hãy kiểm tra xem ví dụ của bạn có làm rõ ý trước đó không. Không cần thêm từ nối vào mọi câu.')+'<small style="display:block;margin-top:8px">Mức đã chọn là mục tiêu luyện tập. Số từ nối không quyết định điểm IELTS.</small></div>'
+ $('feedback').innerHTML=result
+ if(!demo){let q=$('question').textContent;if(log[0]?.text!==text||log[0]?.q!==q)log.unshift({q,text,level:level.value,n,errors:issues.length});log.length=Math.min(20,log.length)}
+}
+answer.oninput=()=>{$('feedback').textContent='';if(demo)$('demoTag').textContent='Sửa bài mẫu'}
+$('grade').onclick=grade
+function review(text,isDemo){
+ $("msg").textContent=""
+ mode='review';demo=isDemo;prepareSubmission(isDemo);$('studio').hidden=true;$('review').hidden=false;$('demoTag').hidden=!demo;$('demoTag').textContent='Bài mẫu'
+ answer.value=text;$('duration').textContent=seconds?'Đã ghi '+time(seconds):''
+ if(text.trim())grade()
+ $('review').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition
+let sr=null,helper=null,transcript='',partial='',micIssue='',rec,stream,start,elapsed=0,interval,ctx,analyser,bars=document.querySelectorAll('.wave i')
+function lock(v){
+ for(let id of ['quickClass','quickWork','quickBank','teacher','logout','testMic','uk','us','level','limit','topic','next','listen','historyBtn','help','sample','manual'])$(id).disabled=v
+}
+function captureText(){
+ if(!SR){micIssue='Máy chưa hỗ trợ nhận dạng giọng nói.';return}
+ try{
+ const instance=sr=new SR;instance.lang=accent;instance.continuous=true;instance.interimResults=true
+ let failed=false
+ instance.onresult=e=>{if(instance!==sr)return;partial=''
+ for(let i=e.resultIndex;i<e.results.length;i++){let r=e.results[i];if(r.isFinal)transcript+=r[0].transcript.trim()+' ';else partial+=r[0].transcript}
+ $('liveText').textContent=transcript+partial}
+ instance.onerror=e=>{if(sr!==instance||mode!=='live')return;if(!['no-speech','aborted'].includes(e.error)){failed=true;micIssue='Đang ghi âm nhưng chưa chuyển được thành chữ ('+e.error+'). '+(e.error==='network'?'Kiểm tra kết nối mạng hoặc nhập lại lời nói.':'Hãy nghe lại và nhập lời đã nói.');$('hint').textContent=micIssue}}
+ instance.onend=()=>{if(sr!==instance)return;freezeText();if(!failed&&mode==='live')setTimeout(()=>{if(!sr&&mode==='live')captureText()},300)}
+ try{instance.start(stream.getAudioTracks()[0])}catch{instance.start()}
+ }catch{micIssue='Nhận dạng giọng nói chưa khả dụng.';sr=null}
+}
+function freezeText(){if(partial.trim())transcript+=partial.trim()+' ';partial='';let old=sr;sr=null;try{old?.abort()}catch{}}
+function clearMic(){
+ clearInterval(interval);stream?.getTracks().forEach(t=>t.stop());stream=null;ctx?.close().catch(()=>{});ctx=null;analyser=null
+ bars.forEach(b=>b.style.height='');$('studio').classList.remove('live');$('mic').innerHTML=icon('mic');$('mic').setAttribute('aria-label','Bắt đầu ghi âm')
+}
+function tick(){
+ if(mode!=='live')return
+ let ms=elapsed+performance.now()-start,n=+limit.value
+ seconds=Math.floor(ms/1000);$('timer').textContent=time(n?Math.max(0,n-seconds):seconds)
+ if(n&&ms>=n*1000){stop();return}
+ if(analyser){let buf=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(buf);bars.forEach((b,i)=>b.style.height=(5+buf[i%20+1]*.23)+'px')}
+}
+let inputId='',testSession=null
+function micProblem(e){
+ const label=e.name||'Error'
+ const policy=document.permissionsPolicy||document.featurePolicy
+ if(policy?.allowsFeature && !policy.allowsFeature('microphone'))return 'Khung trang đang chặn mic. Hãy mở bản HTML đã tải bằng Chrome trong cửa sổ riêng. (Permissions Policy)'
+ const reasons={
+ NotAllowedError:'Chrome chưa cho phép trang này dùng mic. Bấm biểu tượng bên trái địa chỉ web, chọn Micrô → Cho phép rồi tải lại trang.',
+ NotFoundError:'Không tìm thấy thiết bị đầu vào. Kiểm tra kết nối của mic rồi mở lại trang.',
+ NotReadableError:'Không đọc được âm thanh. Thử đóng ứng dụng khác đang dùng mic hoặc đổi thiết bị đầu vào.',
+ OverconstrainedError:'Mic đã chọn không còn kết nối. Chọn lại mic mặc định rồi thử lại.',
+ NotSupportedError:'Trình duyệt chưa hỗ trợ ghi âm ở định dạng này.',
+ SecurityError:'Trình duyệt đang hạn chế quyền truy cập mic cho trang này.'}
+ return (reasons[label]||'Không khởi động được ghi âm. Hãy thử Kiểm tra mic.')+' ('+label+')'
+}
+function getInput(){
+ if(!navigator.mediaDevices?.getUserMedia)throw new DOMException('Mic','SecurityError')
+ return navigator.mediaDevices.getUserMedia({audio:inputId?{deviceId:{exact:inputId}}:true})
+}
+function endTest(){
+ if(!testSession)return
+ clearInterval(testSession.timer);testSession.stream?.getTracks().forEach(t=>t.stop());testSession.ctx?.close().catch(()=>{});testSession=null
+}
+async function runTest(){
+ endTest()
+ const test=testSession={}
+ const result=$('testResult'),meter=$('levelMeter'),devices=$('devices')
+ result.textContent='Đang mở mic…';meter.value=0
+ try{
+ const live=await getInput()
+ if(test!==testSession){live.getTracks().forEach(t=>t.stop());return}
+ test.stream=live
+ const track=live.getAudioTracks()[0]
+ $('deviceName').textContent=track.label||'Mic mặc định'
+ result.textContent='Hãy nói vài từ để kiểm tra mức âm thanh.'
+ navigator.mediaDevices.enumerateDevices().then(list=>{
+ if(test!==testSession)return
+ devices.innerHTML='<option value="">Mic mặc định</option>'
+ list.filter(d=>d.kind==='audioinput'&&d.deviceId&&d.deviceId!=='default').forEach((d,i)=>devices.add(new Option(d.label||'Mic '+(i+1),d.deviceId)))
+ devices.value=inputId
+ }).catch(()=>{})
+ const context=test.ctx=new AudioContext()
+ const node=context.createAnalyser();node.fftSize=1024;context.createMediaStreamSource(live).connect(node)
+ await context.resume()
+ if(test!==testSession)return
+ let heard=false,count=0
+ const data=new Float32Array(node.fftSize)
+ test.timer=setInterval(()=>{
+ node.getFloatTimeDomainData(data)
+ const power=Math.sqrt(data.reduce((a,v)=>a+v*v,0)/data.length)
+ meter.value=Math.min(100,power*800)
+ if(power>.008)heard=true
+ if(heard)result.textContent='Đã thu được tín hiệu âm thanh. Đóng bảng rồi nhấn mic để luyện nói.'
+ else if(count>30)result.textContent='Mic đã mở nhưng tín hiệu rất nhỏ. Kiểm tra nút tắt tiếng hoặc chọn mic khác.'
+ if(++count>=150){endTest();meter.value=0;result.textContent+=' Đã dừng kiểm tra.'}
+ },100)
+ }catch(e){if(test===testSession){endTest();result.textContent=micProblem(e)}}
+}
+$('testMic').onclick=()=>{
+ show('Kiểm tra mic','<p>Thử trong 15 giây, không lưu bản ghi và không chuyển lời nói thành chữ.</p><label class="select"><select id="devices" aria-label="Chọn mic"><option value="">Mic mặc định</option></select>'+icon('down')+'</label><p id="deviceName" class="muted"></p><meter id="levelMeter" min="0" max="100" value="0" style="width:100%;height:32px" aria-label="Mức âm thanh"></meter><p id="testResult" role="status"></p><button class="mint" id="restartTest">Thử lại</button>')
+ $('devices').onchange=e=>{inputId=e.target.value;runTest()}
+ $('restartTest').onclick=runTest;runTest()
+}
+modal.addEventListener('close',endTest)
+window.addEventListener('pagehide',endTest)
+
+async function begin(){
+ haltGuide()
+ mode='asking';lock(true);$('tips').disabled=$('translate').disabled=true;$('msg').textContent='';$('state').textContent='Đang xin quyền dùng mic…';window.speechSynthesis?.cancel()
+ transcript=partial=micIssue='';elapsed=0
+ try{
+ stream=await getInput()
+ let chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+ rec.onstop=()=>{
+ if(mode==='live'||mode==='paused')stop()
+ if(chunks.length){let blob=new Blob(chunks,{type:rec.mimeType||chunks[0].type});blobURL=URL.createObjectURL(blob);$('player').src=$('save').href=blobURL;$('player').hidden=$('save').hidden=false;$('save').download='SpeakUp.'+(blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm')}
+ setTimeout(()=>{freezeText();lock(false);$('tips').disabled=$('translate').disabled=false;review(transcript.trim(),false)
+ if(!transcript.trim())$('duration').textContent+=' · '+(micIssue||'Chưa nhận được lời nói. Hãy nhập lại câu trả lời.')
+ if(!chunks.length)tell('Không tạo được tệp ghi âm.')},350)}
+ rec.onerror=()=>{micIssue='Ghi âm bị gián đoạn.';stop()}
+ rec.start();mode='live';start=performance.now()
+ try{ctx=new AudioContext();analyser=ctx.createAnalyser();analyser.fftSize=256;ctx.createMediaStreamSource(stream).connect(analyser)}catch{}
+ $('studio').classList.add('live');$('mic').innerHTML=icon('stop');$('mic').setAttribute('aria-label','Dừng và chấm')
+ $('state').textContent='Đang nghe bạn nói…';$('hint').textContent='Nhấn nút vuông để dừng và xem nhận xét.'
+ $('tips').disabled=$('translate').disabled=false;captureText();if(micIssue)$('hint').textContent=micIssue
+ interval=setInterval(tick,90)
+ }catch(e){
+ clearMic();lock(false);$('tips').disabled=$('translate').disabled=false;reset()
+ tell(micProblem(e))
+ }
+}
+function stop(){
+ if(!['live','paused'].includes(mode))return
+ seconds=Math.max(1,Math.round((elapsed+(mode==='live'?performance.now()-start:0))/1000))
+ mode='stopping';$('state').textContent='Đang hoàn tất…';$('tips').disabled=$('translate').disabled=true
+ try{sr?.stop()}catch{};if(rec.state!=='inactive')rec.stop();clearMic()
+}
+$('mic').onclick=()=>{if(mode==='ready')begin();else if(mode==='live')stop();else if(mode==='paused'){
+ haltGuide();rec.resume();mode='live';start=performance.now();$('studio').classList.add('live');$('state').textContent='Đang nghe bạn nói…';$('hint').textContent='Nhấn nút vuông để dừng và xem nhận xét.';$('mic').innerHTML=icon('stop');$('mic').setAttribute('aria-label','Dừng và chấm');captureText()
+}}
+modal.addEventListener('beforetoggle',e=>{if(e.newState==='open')pause()})
+function pause(){if(mode==='live'){elapsed+=performance.now()-start;mode='paused';rec.pause();freezeText();$('studio').classList.remove('live');$('mic').innerHTML=icon('mic');$('mic').setAttribute('aria-label','Nói tiếp');$('state').textContent='Đã tạm dừng · Nhấn mic để nói tiếp';$('hint').innerHTML='<button class="mint" style="margin:10px auto" id="finishNow">Kết thúc và chấm</button>';$('finishNow').onclick=stop}}
+modal.onclose=()=>{endTest();stopHelper();window.speechSynthesis?.cancel()}
+window.addEventListener('pagehide',()=>{stopHelper();if(['live','paused'].includes(mode))stop()})
+function stopHelper(){let h=helper;helper=null;try{h?.abort()}catch{};if($('ask'))$('ask').innerHTML=icon('mic')+'Nói'}
+let vi=true
+const norm=t=>t.toLowerCase().replace(/[.,!?:;]+/g,'').replace(/\s+/g,' ').trim()
+const gas=!!window.google?.script?.run
+function translator(value='',fromVI=true){
+ vi=fromVI
+ show('Dịch và tìm cụm từ','<div class="row"><b id="direction"></b><button id="switch" class="mint">Đổi chiều</button></div><textarea aria-label="Nội dung cần dịch" id="source" maxlength="1500"></textarea><div class="controls"><button class="outline" id="ask"></button><button id="doTranslate" class="primary">Dịch</button></div><div id="output"></div><p class="muted">'+(gas?'Câu ngoài kho sẽ được gửi đến Google Dịch trong hạn mức Apps Script.':'Ưu tiên kho mẫu có sẵn. Máy hỗ trợ dịch trong Chrome có thể cần tải gói ngôn ngữ lần đầu.')+'</p>')
+ const src=$('source'),out=$('output'),btn=$('doTranslate')
+ function setDir(){stopHelper();$('direction').textContent=vi?'Tiếng Việt → English':'English → Tiếng Việt';src.placeholder=vi?'Ví dụ: đưa con đi học':'Example: take my child to school';out.innerHTML=phrases(current[3].split(';').slice(0,3).map(s=>s.split('|')))}
+ setDir();src.value=value
+ $('switch').onclick=()=>{vi=!vi;src.value='';setDir();tell('')}
+ $('ask').onclick=()=>{
+ if(helper){helper.stop();return}
+ if(!SR)return tell('Thiết bị chưa hỗ trợ nhận dạng. Bạn có thể nhập bằng bàn phím.')
+ try{const h=helper=new SR;h.lang=vi?'vi-VN':accent;h.onresult=e=>{if(helper===h){src.value=e.results[0][0].transcript;btn.click()}};h.onerror=()=>{if(helper===h)tell('Chưa nghe rõ. Hãy nhập cụm từ hoặc thử lại.')};h.onend=()=>{if(helper===h)stopHelper()};h.start();$('ask').textContent='Đang nghe…'}catch{stopHelper();tell('Chưa mở được mic trợ giúp.')}
+ }
+ btn.onclick=async()=>{
+ stopHelper();tell('');let t=src.value.trim(),s=norm(t)
+ if(!s)return tell('Bạn muốn dịch câu nào?')
+ let i=vi?1:0,found=dict.filter(p=>(' '+s+' ').includes(' '+norm(p[i])+' ')).sort((a,b)=>b[i].length-a[i].length)
+ let exact=found.find(p=>norm(p[i])===s),sub=found.filter(p=>p!==exact)
+ let from=vi?'vi':'en',to=vi?'en':'vi',result=exact?.[1-i]
+ out.innerHTML=(sub.length?'<b>Cụm từ tìm thấy</b>'+phrases(sub):'')
+ btn.disabled=$('switch').disabled=$('ask').disabled=true;btn.textContent='Đang dịch…'
+ try{
+ if(!result){
+ if(gas)result=await new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).translateText(t,from,token))
+ else if(window.Translator){const cfg={sourceLanguage:from,targetLanguage:to};if(await Translator.availability(cfg)!=='unavailable'){const engine=await Translator.create(cfg);try{result=await engine.translate(t)}finally{engine.destroy()}}}
+ }
+ }catch{}
+ btn.disabled=false;btn.textContent='Dịch';if(!btn.isConnected||!modal.open)return
+ $('switch').disabled=$('ask').disabled=false
+ if(result)out.insertAdjacentHTML('afterbegin','<div class="hint flex"><b class="grow">'+esc(result)+'</b><button aria-label="Nghe bản dịch" data-lang="'+(vi?'en-US':'vi-VN')+'" data-read="'+esc(result)+'">'+icon('speaker')+'</button></div>')
+ else tell('Chưa dịch được toàn câu trên thiết bị này. Thử cụm ngắn hơn như “ăn sáng” hoặc “have breakfast”.')
+ }
+ if(value)btn.click()
+}
+$('translate').onclick=()=>translator()
+$('fullTranslate').onclick=()=>translator(answer.value,false)
+const basics=topics.length,storageKey='speakup-v4'
+const lines=[
+'I wake up at six.|Tôi thức dậy lúc sáu giờ.;I get up.|Tôi ra khỏi giường.;I wash my face.|Tôi rửa mặt.;I brush my teeth.|Tôi đánh răng.;I make my bed.|Tôi dọn giường.;I make breakfast.|Tôi làm bữa sáng.;I have breakfast.|Tôi ăn sáng.;I get dressed.|Tôi mặc quần áo.;I go to school.|Tôi đi học.;I take my child to school.|Tôi đưa con đi học.',
+'I live with my parents.|Tôi sống với bố mẹ.;I have a younger sister.|Tôi có một em gái.;We cook together.|Chúng tôi cùng nấu ăn.;We take turns doing the dishes.|Chúng tôi thay nhau rửa bát.',
+'I like drawing.|Tôi thích vẽ.;I play football after school.|Tôi đá bóng sau giờ học.;I read for fun.|Tôi đọc sách để giải trí.;It helps me relax.|Điều đó giúp tôi thư giãn.',
+'I like mangoes.|Tôi thích xoài.;I have eggs for breakfast.|Tôi ăn trứng vào bữa sáng.;I can make soup.|Tôi biết nấu súp.;It tastes great.|Món này rất ngon.',
+'I want to visit the beach.|Tôi muốn đi biển.;I pack my bags.|Tôi chuẩn bị hành lý.;We travel by train.|Chúng tôi đi tàu hỏa.;I tried a local dish.|Tôi đã thử một món địa phương.',
+'I love my class.|Tôi yêu lớp học của mình.;Please open your books.|Các con mở sách ra nhé.;Work with a partner.|Hãy làm việc với một bạn.;Let’s compare our answers.|Chúng ta cùng so sánh đáp án nhé.'
+]
+const starters=['I like…|Con thích…','I usually…|Tôi thường…','After that, I…|Sau đó, tôi…','For instance,…|Chẳng hạn như…','One reason is that…|Một lý do là…','It largely depends on…|Điều đó phụ thuộc nhiều vào…','An overlooked aspect is…|Một khía cạnh hay bị bỏ qua là…']
+lines.forEach(l=>dict.push(...l.split(';').map(r=>r.split('|'))))
+const modelBank=[[[["I get up at six.", "Em dậy lúc sáu giờ."], ["Then I feed my cat.", "Sau đó em cho mèo ăn."]], [["I get up at six.", "Em dậy lúc sáu giờ."], ["Then I feed my cat.", "Sau đó em cho mèo ăn."], ["On Sundays, I sleep until seven.", "Chủ nhật em ngủ đến bảy giờ."]], [["On most mornings, I’m out of bed by six because my cat is waiting for breakfast.", "Hầu hết các sáng tôi rời giường lúc sáu giờ vì mèo đang chờ ăn."], ["At weekends, though, she sometimes lets me sleep until seven.", "Tuy nhiên cuối tuần đôi khi nó để tôi ngủ tới bảy giờ."], ["That extra hour makes all the difference.", "Thêm một giờ ấy tạo khác biệt rất lớn."]], [["My cat is a far more reliable alarm clock than my phone.", "Con mèo nhà tôi còn báo thức chuẩn hơn điện thoại."], ["She starts scratching at my door at six on the dot, which is my cue to get up.", "Đúng sáu giờ nó bắt đầu cào cửa, báo hiệu tôi phải dậy."], ["If I’m lucky, she lets me sleep in on Sundays.", "Nếu may mắn, tôi được nó cho ngủ nướng vào Chủ nhật."]]], [[["I usually get up at six.", "Tôi thường dậy lúc sáu giờ."], ["First, I wash my face.", "Đầu tiên, tôi rửa mặt."], ["Then I brush my teeth.", "Sau đó, tôi đánh răng."], ["Next, I make breakfast.", "Tiếp theo, tôi làm bữa sáng."], ["After that, I set the table.", "Sau đó tôi dọn bàn ăn."], ["Finally, I eat breakfast with my family.", "Cuối cùng, tôi ăn sáng cùng gia đình."]], [["I usually wake up at six on weekdays.", "Vào ngày thường, tôi thường thức dậy lúc sáu giờ."], ["First, I wash my face and brush my teeth.", "Đầu tiên, tôi rửa mặt và đánh răng."], ["After that, I make breakfast for my family.", "Sau đó, tôi làm bữa sáng cho gia đình."], ["We usually have bread and eggs because they’re easy to prepare.", "Chúng tôi thường ăn bánh mì và trứng vì hai món này dễ chuẩn bị."], ["Then I take my son to school.", "Rồi tôi đưa con trai đi học."], ["Finally, I head to work at about half past seven.", "Cuối cùng, tôi đi làm vào khoảng bảy giờ rưỡi."]], [["On a typical weekday, I’m up by six so I can have a few minutes to myself.", "Vào ngày thường, tôi dậy lúc sáu giờ để có vài phút cho riêng mình."], ["Once I’ve washed my face and brushed my teeth, I put the kettle on.", "Sau khi rửa mặt và đánh răng, tôi đun nước."], ["While the tea is brewing, I get breakfast ready for my family.", "Trong lúc chờ trà ngấm, tôi chuẩn bị bữa sáng cho gia đình."], ["We usually sit down together, even if it’s only for ten minutes.", "Chúng tôi thường ngồi ăn cùng nhau, dù chỉ mười phút."], ["Afterwards, I drop my son off at school on my way to work.", "Sau đó tôi đưa con trai đến trường trên đường đi làm."], ["What I like most about that routine is that we get to talk before the day gets busy.", "Điều tôi thích nhất ở nếp sinh hoạt ấy là cả nhà có dịp trò chuyện trước khi ngày mới trở nên bận rộn."]], [["The first thing I do most mornings is put the kettle on, usually before anyone else is up.", "Hầu hết các buổi sáng, việc đầu tiên tôi làm là đun nước, thường khi cả nhà còn chưa dậy."], ["I used to reach straight for my phone, but I found that one quick glance at my messages could easily turn into twenty minutes.", "Trước đây tôi thường cầm điện thoại ngay, nhưng rồi nhận ra rằng chỉ định lướt qua tin nhắn thôi cũng dễ mất đến hai mươi phút."], ["These days, I leave it in the bedroom and take my tea out onto the balcony.", "Dạo này tôi để điện thoại trong phòng ngủ và mang trà ra ban công."], ["By the time my son wanders into the kitchen, I’ve usually got breakfast on the table.", "Đến lúc con trai tôi lững thững vào bếp thì tôi thường đã dọn xong bữa sáng."], ["That’s when he tells me what he’s looking forward to at school, which is often the best part of my morning.", "Đó là lúc con kể tôi nghe điều con mong đợi ở trường, và đó thường là khoảnh khắc tôi thích nhất mỗi sáng."], ["We still leave the house at exactly the same time, only now it feels as though we’ve actually had a morning together.", "Hai bố con vẫn ra khỏi nhà đúng giờ như trước, chỉ khác là giờ tôi thấy mình thực sự có cả một buổi sáng bên nhau."]]], [[["I pack my bag.", "Tôi xếp đồ vào cặp."], ["Then I walk to school.", "Sau đó tôi đi bộ đến trường."]], [["I pack my bag.", "Tôi xếp đồ vào cặp."], ["Then I walk to school.", "Sau đó tôi đi bộ đến trường."], ["On the way, I meet my best friend.", "Trên đường tôi gặp bạn thân."]], [["As soon as I’ve finished breakfast, I grab my bag and set off for school on foot.", "Ăn sáng xong tôi lấy cặp rồi đi bộ đến trường."], ["On the way, I meet my best friend.", "Trên đường tôi gặp bạn thân."], ["By the time we reach the school gates, we’ve caught up on everything.", "Đến cổng trường là chúng tôi đã kể cho nhau nghe đủ chuyện."]], [["Breakfast over, I’m usually out the door within ten minutes.", "Ăn sáng xong, tôi thường ra khỏi nhà trong vòng mười phút."], ["I pack my bag the night before, so there’s very little left to do.", "Tôi xếp cặp từ tối hôm trước nên chẳng còn mấy việc phải làm."], ["On the way, I meet my best friend.", "Trên đường tôi gặp bạn thân."], ["By the time we reach the school gates, we’ve caught up on everything.", "Đến cổng trường là chúng tôi đã kể cho nhau nghe đủ chuyện."]]], [[["I get up early on weekdays.", "Ngày thường tôi dậy sớm."], ["But on Sundays, I sleep late.", "Nhưng Chủ nhật tôi ngủ dậy muộn."]], [["I get up early on weekdays.", "Ngày thường tôi dậy sớm."], ["But on Sundays, I sleep late.", "Nhưng Chủ nhật tôi ngủ dậy muộn."], ["For example, last Sunday I had breakfast at ten.", "Chẳng hạn Chủ nhật trước tôi ăn sáng lúc mười giờ."]], [["I’m usually in a rush during the week, whereas on Sundays I can take my time.", "Ngày thường tôi hay vội, còn Chủ nhật thì có thể thong thả."], ["For example, last Sunday I had breakfast at ten.", "Chẳng hạn Chủ nhật trước tôi ăn sáng lúc mười giờ."], ["It’s that freedom to lose track of time that I miss during the week.", "Điều tôi nhớ nhất trong tuần là được tự do quên cả giờ giấc."]], [["The biggest difference is that at weekends I can let the morning unfold at its own pace.", "Khác biệt lớn nhất là cuối tuần tôi có thể thong thả đón buổi sáng."], ["During the week I’m forever glancing at the clock.", "Trong tuần tôi cứ phải liên tục nhìn đồng hồ."], ["For example, last Sunday I had breakfast at ten.", "Chẳng hạn Chủ nhật trước tôi ăn sáng lúc mười giờ."], ["It’s that freedom to lose track of time that I miss during the week.", "Điều tôi nhớ nhất trong tuần là được tự do quên cả giờ giấc."]]], [[["I make a list every night.", "Mỗi tối tôi viết một danh sách."], ["So I know what to do first.", "Nhờ vậy tôi biết phải làm gì trước."]], [["I’d like to talk about a habit that helps me get more done.", "Tôi muốn nói về một thói quen giúp tôi làm được nhiều việc hơn."], ["Every night, I write a short list for the next day.", "Mỗi tối tôi viết một danh sách ngắn cho ngày hôm sau."], ["First, it helps me remember important tasks.", "Thứ nhất, việc này giúp tôi nhớ những việc quan trọng."], ["Second, it saves me time in the morning.", "Thứ hai, nó giúp tôi tiết kiệm thời gian buổi sáng."], ["For example, today I started my homework right after breakfast.", "Ví dụ, hôm nay tôi bắt đầu làm bài tập ngay sau bữa sáng."], ["That’s why I keep doing it.", "Đó là lý do tôi duy trì thói quen này."]], [["I get more done when I plan the next morning before going to bed.", "Tôi làm được nhiều việc hơn khi lên kế hoạch cho sáng hôm sau trước lúc đi ngủ."], ["For instance, last night I put my English homework at the top.", "Chẳng hạn tối qua tôi đặt bài tập tiếng Anh lên đầu danh sách."], ["That way, I can get straight down to work before messages start coming in.", "Như thế tôi bắt tay vào việc ngay trước khi tin nhắn bắt đầu đến."]], [["I’ve found that deciding on my first task the night before saves me a surprising amount of time.", "Tôi nhận ra rằng chọn việc đầu tiên từ tối hôm trước giúp tôi tiết kiệm nhiều thời gian đến bất ngờ."], ["Otherwise, I can easily spend the first half hour weighing up what to tackle.", "Nếu không, tôi dễ mất nửa giờ đầu chỉ để cân nhắc nên làm gì."], ["For instance, last night I put my English homework at the top.", "Chẳng hạn tối qua tôi đặt bài tập tiếng Anh lên đầu danh sách."], ["That way, I can get straight down to work before messages start coming in.", "Như thế tôi bắt tay vào việc ngay trước khi tin nhắn bắt đầu đến."]]], [[["I draw every day.", "Tôi vẽ mỗi ngày."], ["Sometimes I try new things.", "Đôi khi tôi thử điều mới."]], [["I draw every day.", "Tôi vẽ mỗi ngày."], ["Sometimes I try new things.", "Đôi khi tôi thử điều mới."], ["For example, yesterday I drew my street from memory.", "Chẳng hạn hôm qua tôi vẽ con phố nhà mình theo trí nhớ."]], [["I find that drawing at the same time every day makes it easier to experiment.", "Tôi thấy vẽ vào cùng một giờ mỗi ngày giúp mình dễ thử nghiệm hơn."], ["For example, yesterday I drew my street from memory.", "Chẳng hạn hôm qua tôi vẽ con phố nhà mình theo trí nhớ."], ["The trick is to keep the appointment with yourself but leave the subject open.", "Bí quyết là giữ đúng giờ đã hẹn với bản thân nhưng để ngỏ đề tài."]], [["A routine gives me a starting point when inspiration is in short supply.", "Thói quen cho tôi điểm khởi đầu khi thiếu cảm hứng."], ["I set aside twenty minutes to draw each evening, regardless of whether I have an idea in mind.", "Mỗi tối tôi dành hai mươi phút để vẽ dù đã có ý tưởng hay chưa."], ["For example, yesterday I drew my street from memory.", "Chẳng hạn hôm qua tôi vẽ con phố nhà mình theo trí nhớ."], ["The trick is to keep the appointment with yourself but leave the subject open.", "Bí quyết là giữ đúng giờ đã hẹn với bản thân nhưng để ngỏ đề tài."]]], [[["A plan can be too strict.", "Một kế hoạch có thể quá cứng nhắc."], ["Then I have no free time.", "Khi ấy tôi không còn thời gian rảnh."]], [["A plan can be too strict.", "Một kế hoạch có thể quá cứng nhắc."], ["Then I have no free time.", "Khi ấy tôi không còn thời gian rảnh."], ["For instance, I once cut a great conversation short just to tick a box on my list.", "Chẳng hạn có lần tôi kết thúc sớm một cuộc trò chuyện thú vị chỉ để đánh dấu xong một việc."]], [["A schedule becomes a problem when I start turning down things I genuinely want to do.", "Lịch trình trở thành vấn đề khi tôi bắt đầu từ chối những điều mình thực sự muốn làm."], ["For instance, I once cut a great conversation short just to tick a box on my list.", "Chẳng hạn có lần tôi kết thúc sớm một cuộc trò chuyện thú vị chỉ để đánh dấu xong một việc."], ["Looking back, that conversation was probably the best use I could have made of that hour.", "Nghĩ lại, dành một giờ đó để trò chuyện có lẽ là lựa chọn tốt nhất."]], [["I’d draw the line at the point where sticking to the plan defeats its purpose.", "Theo tôi, giới hạn là lúc bám sát kế hoạch lại làm hỏng chính mục đích của nó."], ["It’s surprisingly easy to mistake keeping busy for making progress.", "Ta rất dễ nhầm tưởng bận rộn là đang tiến bộ."], ["For instance, I once cut a great conversation short just to tick a box on my list.", "Chẳng hạn có lần tôi kết thúc sớm một cuộc trò chuyện thú vị chỉ để đánh dấu xong một việc."], ["Looking back, that conversation was probably the best use I could have made of that hour.", "Nghĩ lại, dành một giờ đó để trò chuyện có lẽ là lựa chọn tốt nhất."]]], [[["I live with my parents.", "Em sống với bố mẹ."], ["My grandma lives with us too.", "Bà cũng sống cùng nhà em."]], [["I live with my parents.", "Em sống với bố mẹ."], ["My grandma lives with us too.", "Bà cũng sống cùng nhà em."], ["Every evening, she tells me a story.", "Tối nào bà cũng kể chuyện cho em."]], [["I share a home with my parents and my grandmother, who’s a wonderful storyteller.", "Tôi sống cùng bố mẹ và bà, người kể chuyện rất cuốn hút."], ["Every evening, she tells me a story.", "Tối nào bà cũng kể chuyện cho em."], ["What I treasure most is hearing about her childhood in her own words.", "Điều tôi quý nhất là được nghe chính bà kể về tuổi thơ của mình."]], [["There are three generations under our roof, including my grandmother.", "Nhà tôi có ba thế hệ cùng chung sống, trong đó có bà tôi."], ["We each have our own routines, but there’s one part of the day she and I always share.", "Mỗi người có nếp sinh hoạt riêng, nhưng có một khoảng thời gian tôi và bà luôn dành cho nhau."], ["Every evening, she tells me a story.", "Tối nào bà cũng kể chuyện cho em."], ["What I treasure most is hearing about her childhood in her own words.", "Điều tôi quý nhất là được nghe chính bà kể về tuổi thơ của mình."]]], [[["There are four people in my family.", "Gia đình tôi có bốn người."], ["I have a little brother.", "Tôi có một em trai."]], [["There are four people in my family.", "Gia đình tôi có bốn người."], ["I have a little brother.", "Tôi có một em trai."], ["We often play chess together after dinner.", "Chúng tôi thường chơi cờ vua cùng nhau sau bữa tối."]], [["There are four of us at home, including my parents and my younger brother.", "Gia đình tôi gồm bốn người, có bố mẹ và em trai tôi."], ["We often play chess together after dinner.", "Chúng tôi thường chơi cờ vua cùng nhau sau bữa tối."], ["Oddly enough, the two of us are closest when we’re trying to beat each other.", "Thật thú vị là hai anh em lại thân nhau nhất khi cố thắng đối phương."]], [["It’s just my parents, my younger brother and me.", "Nhà tôi chỉ có bố mẹ, em trai và tôi."], ["There’s quite an age gap between us, yet we share a fiercely competitive streak.", "Hai anh em cách nhau khá nhiều tuổi nhưng đều rất thích thi đua."], ["We often play chess together after dinner.", "Chúng tôi thường chơi cờ vua cùng nhau sau bữa tối."], ["Oddly enough, the two of us are closest when we’re trying to beat each other.", "Thật thú vị là hai anh em lại thân nhau nhất khi cố thắng đối phương."]]], [[["We cook together.", "Cả nhà tôi cùng nấu ăn."], ["First, I wash the vegetables.", "Đầu tiên tôi rửa rau."]], [["We cook together.", "Cả nhà tôi cùng nấu ăn."], ["First, I wash the vegetables.", "Đầu tiên tôi rửa rau."], ["Then my dad shows me how to make soup.", "Sau đó bố chỉ tôi cách nấu canh."]], [["We’re all fairly busy, but we make a point of cooking dinner together.", "Cả nhà đều khá bận nhưng vẫn cố gắng cùng nhau nấu bữa tối."], ["First, I wash the vegetables.", "Đầu tiên tôi rửa rau."], ["Then my dad shows me how to make soup.", "Sau đó bố chỉ tôi cách nấu canh."], ["Somewhere between chopping vegetables and setting the table, we end up talking about our day.", "Từ lúc thái rau đến lúc dọn bàn, cả nhà tôi tự nhiên kể cho nhau nghe chuyện trong ngày."]], [["Dinner is the one part of the day we all set aside for each other.", "Bữa tối là khoảng thời gian trong ngày cả nhà dành riêng cho nhau."], ["I start by washing whatever vegetables we have on hand.", "Đầu tiên tôi rửa những loại rau nhà có sẵn."], ["Then my dad shows me how to make soup.", "Sau đó bố chỉ tôi cách nấu canh."], ["Somewhere between chopping vegetables and setting the table, we end up talking about our day.", "Từ lúc thái rau đến lúc dọn bàn, cả nhà tôi tự nhiên kể cho nhau nghe chuyện trong ngày."]]], [[["I admire my mum.", "Tôi ngưỡng mộ mẹ."], ["She helps other people.", "Mẹ giúp đỡ người khác."]], [["I admire my mum.", "Tôi ngưỡng mộ mẹ."], ["She helps other people.", "Mẹ giúp đỡ người khác."], ["For example, she taught our neighbour to read.", "Chẳng hạn mẹ đã dạy người hàng xóm đọc chữ."]], [["I really admire my mum for the way she quietly looks out for other people.", "Tôi rất khâm phục cách mẹ âm thầm quan tâm đến người khác."], ["For example, she taught our neighbour to read.", "Chẳng hạn mẹ đã dạy người hàng xóm đọc chữ."], ["What stayed with me was how careful she was to protect his dignity.", "Điều khiến tôi nhớ mãi là cách mẹ khéo léo giữ thể diện cho bác ấy."]], [["The person I look up to most is my mother, largely because of her quiet generosity.", "Người tôi kính phục nhất là mẹ, chủ yếu bởi sự hào phóng thầm lặng của bà."], ["She has a knack for offering help without making anyone feel indebted to her.", "Mẹ rất khéo giúp người khác mà không khiến họ thấy mắc nợ."], ["For example, she taught our neighbour to read.", "Chẳng hạn mẹ đã dạy người hàng xóm đọc chữ."], ["What stayed with me was how careful she was to protect his dignity.", "Điều khiến tôi nhớ mãi là cách mẹ khéo léo giữ thể diện cho bác ấy."]]], [[["First, we listen.", "Đầu tiên chúng tôi lắng nghe."], ["Then we talk about the problem.", "Sau đó chúng tôi bàn về vấn đề."]], [["First, we listen.", "Đầu tiên chúng tôi lắng nghe."], ["Then we talk about the problem.", "Sau đó chúng tôi bàn về vấn đề."], ["Finally, we agree on a solution together.", "Cuối cùng, chúng tôi cùng thống nhất một cách giải quyết."]], [["We usually try to find a solution that seems fair to everyone involved.", "Chúng tôi thường cố tìm giải pháp mà ai cũng thấy công bằng."], ["For example, my sister and I take turns choosing what to watch.", "Chẳng hạn chị tôi và tôi thay phiên chọn chương trình để xem."], ["That tiny compromise works because neither of us has to give in every time.", "Thỏa hiệp nhỏ ấy có hiệu quả vì không ai phải luôn nhường người kia."]], [["In our family, a disagreement usually gets easier once everyone feels heard.", "Trong gia đình tôi, bất đồng thường dễ giải quyết hơn khi ai cũng thấy mình được lắng nghe."], ["From there, we try to agree on a rule we can both live with.", "Sau đó chúng tôi cố thống nhất một quy tắc cả hai cùng chấp nhận được."], ["For example, my sister and I take turns choosing what to watch.", "Chẳng hạn chị tôi và tôi thay phiên chọn chương trình để xem."], ["That tiny compromise works because neither of us has to give in every time.", "Thỏa hiệp nhỏ ấy có hiệu quả vì không ai phải luôn nhường người kia."]]], [[["My dad cooks now.", "Giờ bố tôi nấu ăn."], ["My mum works too.", "Mẹ tôi cũng đi làm."]], [["My dad cooks now.", "Giờ bố tôi nấu ăn."], ["My mum works too.", "Mẹ tôi cũng đi làm."], ["For instance, Dad makes dinner whenever Mum works late.", "Chẳng hạn bố nấu tối mỗi khi mẹ làm về muộn."]], [["My parents share the cooking much more evenly than my grandparents did.", "Bố mẹ tôi chia sẻ việc nấu nướng đều hơn ông bà trước đây rất nhiều."], ["For instance, Dad makes dinner whenever Mum works late.", "Chẳng hạn bố nấu tối mỗi khi mẹ làm về muộn."], ["A generation ago that would have raised eyebrows, whereas today it barely merits a comment.", "Một thế hệ trước điều đó có thể gây ngạc nhiên, còn nay hầu như chẳng ai để ý."]], [["In my family, household roles have gradually become a matter of availability rather than gender.", "Trong nhà tôi, việc nhà dần được phân chia theo thời gian rảnh thay vì giới tính."], ["Whoever gets home first tends to take charge of the kitchen.", "Ai về nhà trước thường phụ trách việc bếp núc."], ["For instance, Dad makes dinner whenever Mum works late.", "Chẳng hạn bố nấu tối mỗi khi mẹ làm về muộn."], ["A generation ago that would have raised eyebrows, whereas today it barely merits a comment.", "Một thế hệ trước điều đó có thể gây ngạc nhiên, còn nay hầu như chẳng ai để ý."]]], [[["Family is important to me.", "Gia đình quan trọng với tôi."], ["But I have my own dreams too.", "Nhưng tôi cũng có ước mơ riêng."]], [["Family is important to me.", "Gia đình quan trọng với tôi."], ["But I have my own dreams too.", "Nhưng tôi cũng có ước mơ riêng."], ["For example, I could study near home while my father recovers.", "Chẳng hạn tôi có thể học gần nhà trong thời gian bố hồi phục."]], [["I’d be willing to put my plans on hold for a while if someone in my family needed me.", "Tôi sẵn lòng tạm gác kế hoạch nếu người trong nhà cần tôi."], ["For example, I could study near home while my father recovers.", "Chẳng hạn tôi có thể học gần nhà trong thời gian bố hồi phục."], ["What I’d resist is the assumption that putting a plan on hold means giving it up altogether.", "Tôi không đồng tình với suy nghĩ rằng tạm hoãn kế hoạch nghĩa là phải từ bỏ hẳn."]], [["I’d distinguish between a temporary family crisis and an open-ended expectation of sacrifice.", "Tôi phân biệt giữa biến cố tạm thời trong gia đình và kỳ vọng phải hy sinh vô thời hạn."], ["I’d happily rearrange my plans to meet a specific need.", "Tôi sẵn lòng sắp xếp lại kế hoạch vì một nhu cầu cụ thể."], ["For example, I could study near home while my father recovers.", "Chẳng hạn tôi có thể học gần nhà trong thời gian bố hồi phục."], ["What I’d resist is the assumption that putting a plan on hold means giving it up altogether.", "Tôi không đồng tình với suy nghĩ rằng tạm hoãn kế hoạch nghĩa là phải từ bỏ hẳn."]]], [[["I like playing football.", "Em thích đá bóng."], ["I play with my friends.", "Em chơi với bạn bè."]], [["I like playing football.", "Em thích đá bóng."], ["I play with my friends.", "Em chơi với bạn bè."], ["After school, we play in the park.", "Sau giờ học chúng em chơi ở công viên."]], [["Given a choice, I’d play football with my friends every afternoon.", "Nếu được chọn, chiều nào tôi cũng muốn đá bóng với bạn."], ["After school, we play in the park.", "Sau giờ học chúng em chơi ở công viên."], ["All we need is a ball and a couple of bags for goalposts.", "Chúng tôi chỉ cần một quả bóng và hai chiếc cặp làm cột gôn."]], [["Football is the one game I never seem to tire of.", "Bóng đá là trò duy nhất tôi chơi mãi không chán."], ["Part of the appeal is how little organising it takes.", "Một phần sức hút là chẳng cần chuẩn bị nhiều."], ["After school, we play in the park.", "Sau giờ học chúng em chơi ở công viên."], ["All we need is a ball and a couple of bags for goalposts.", "Chúng tôi chỉ cần một quả bóng và hai chiếc cặp làm cột gôn."]]], [[["I love drawing.", "Tôi thích vẽ."], ["I often draw birds.", "Tôi thường vẽ chim."]], [["I love drawing.", "Tôi thích vẽ."], ["I often draw birds.", "Tôi thường vẽ chim."], ["For example, I sketch the birds outside my window.", "Chẳng hạn tôi phác họa những chú chim ngoài cửa sổ."]], [["I’m really into drawing, particularly when I get to sketch animals outdoors.", "Tôi rất mê vẽ, nhất là khi được phác họa động vật ngoài trời."], ["For example, I sketch the birds outside my window.", "Chẳng hạn tôi phác họa những chú chim ngoài cửa sổ."], ["Trying to capture a bird in flight has made me notice details I used to miss.", "Việc cố vẽ một chú chim đang bay khiến tôi nhận ra những chi tiết trước đây hay bỏ sót."]], [["I’m particularly fond of sketching wildlife.", "Tôi đặc biệt thích phác họa động vật hoang dã."], ["It forces me to slow down and really look at what’s in front of me.", "Việc ấy buộc tôi chậm lại và quan sát kỹ những gì trước mắt."], ["For example, I sketch the birds outside my window.", "Chẳng hạn tôi phác họa những chú chim ngoài cửa sổ."], ["Trying to capture a bird in flight has made me notice details I used to miss.", "Việc cố vẽ một chú chim đang bay khiến tôi nhận ra những chi tiết trước đây hay bỏ sót."]]], [[["I read at night.", "Tôi đọc sách buổi tối."], ["I read after dinner.", "Tôi đọc sau bữa tối."]], [["I read at night.", "Tôi đọc sách buổi tối."], ["I usually start just after dinner.", "Tôi thường bắt đầu ngay sau bữa tối."], ["On busy days, I only have time for a few pages.", "Những hôm bận tôi chỉ có thời gian đọc vài trang."]], [["I try to fit in a little reading at the end of each day.", "Tôi cố sắp xếp để đọc một chút vào cuối ngày."], ["On busy days, I only have time for a few pages.", "Những hôm bận tôi chỉ có thời gian đọc vài trang."], ["Even so, those few minutes help me switch off.", "Dù vậy, vài phút ấy giúp tôi thư giãn đầu óc."]], [["I tend to squeeze in a bit of reading just before bed.", "Tôi thường tranh thủ đọc một chút trước khi ngủ."], ["I used to wait for a completely free evening, which meant I hardly ever read.", "Trước đây tôi cứ đợi một buổi tối hoàn toàn rảnh nên hầu như chẳng đọc gì."], ["On busy days, I only have time for a few pages.", "Những hôm bận tôi chỉ có thời gian đọc vài trang."], ["Even so, those few minutes help me switch off.", "Dù vậy, vài phút ấy giúp tôi thư giãn đầu óc."]]], [[["I started swimming last year.", "Tôi bắt đầu bơi năm ngoái."], ["First, my friend took me to the pool.", "Đầu tiên bạn tôi đưa tôi đến bể bơi."]], [["I started swimming last year.", "Tôi bắt đầu bơi năm ngoái."], ["First, my friend took me to the pool.", "Đầu tiên bạn tôi đưa tôi đến bể bơi."], ["At first, I was afraid to put my face in the water.", "Ban đầu tôi sợ úp mặt xuống nước."]], [["I took up swimming about a year ago when a friend invited me along.", "Tôi bắt đầu bơi cách đây khoảng một năm khi được một người bạn rủ đi cùng."], ["At first, I was afraid to put my face in the water.", "Ban đầu tôi sợ úp mặt xuống nước."], ["Fast forward a year and I’m the one dragging my friend out of bed for practice.", "Một năm sau, chính tôi lại là người kéo bạn dậy đi tập."]], [["I got into swimming almost by accident when a friend needed a training partner.", "Tôi tình cờ đến với môn bơi khi một người bạn cần người tập cùng."], ["I’d agreed to go along more out of loyalty than enthusiasm.", "Tôi đồng ý đi cùng chủ yếu vì nể bạn hơn là vì hào hứng."], ["To begin with, I was too nervous even to put my face in the water.", "Lúc đầu tôi lo đến mức còn không dám úp mặt xuống nước."], ["Fast forward a year and I’m the one dragging my friend out of bed for practice.", "Một năm sau, chính tôi lại là người kéo bạn dậy đi tập."]]], [[["A good hobby makes me happy.", "Một sở thích tốt khiến tôi vui."], ["I also learn new things.", "Tôi còn học được điều mới."]], [["I think a good hobby should be fun.", "Tôi nghĩ một sở thích tốt nên mang lại niềm vui."], ["In addition, it can teach you something useful.", "Ngoài ra, nó có thể dạy bạn một điều hữu ích."], ["For example, gardening has taught me to be patient.", "Chẳng hạn, làm vườn đã dạy tôi kiên nhẫn."], ["That’s why I spend time in my garden every weekend.", "Đó là lý do cuối tuần nào tôi cũng dành thời gian làm vườn."]], [["I think a hobby is worth sticking with if it teaches you something beyond the activity itself.", "Tôi nghĩ một sở thích đáng duy trì nếu nó dạy ta điều gì đó ngoài bản thân hoạt động ấy."], ["For example, gardening has taught me to be patient.", "Chẳng hạn làm vườn đã dạy tôi kiên nhẫn."], ["Watching a seedling emerge after weeks of waiting is a small pleasure I’d once have overlooked.", "Thấy cây con nhú lên sau nhiều tuần chờ đợi là niềm vui nhỏ mà trước đây tôi dễ bỏ qua."]], [["For me, a hobby is worth pursuing if it changes the way I see ordinary things.", "Với tôi, sở thích đáng theo đuổi khi nó thay đổi cách tôi nhìn những điều bình thường."], ["The payoff can be so gradual that you barely notice it at first.", "Lợi ích có thể đến từ từ đến mức ban đầu ta hầu như không nhận ra."], ["For example, gardening has taught me to be patient.", "Chẳng hạn làm vườn đã dạy tôi kiên nhẫn."], ["Watching a seedling emerge after weeks of waiting is a small pleasure I’d once have overlooked.", "Thấy cây con nhú lên sau nhiều tuần chờ đợi là niềm vui nhỏ mà trước đây tôi dễ bỏ qua."]]], [[["I love making cakes.", "Tôi thích làm bánh."], ["But work can be hard.", "Nhưng công việc có thể vất vả."]], [["I love making cakes.", "Tôi thích làm bánh."], ["But work can be hard.", "Nhưng công việc có thể vất vả."], ["For example, I once had to bake the same cake twenty times for an order.", "Chẳng hạn có lần tôi phải làm cùng một loại bánh hai mươi lần cho một đơn hàng."]], [["I was thrilled when I first started earning money from baking, but that feeling didn’t last.", "Ban đầu tôi rất vui khi kiếm được tiền từ làm bánh, nhưng cảm giác đó không kéo dài."], ["For example, I once had to bake the same cake twenty times for an order.", "Chẳng hạn có lần tôi phải làm cùng một loại bánh hai mươi lần cho một đơn hàng."], ["Once deadlines took over, I realised how much of the pleasure had come from being free to experiment.", "Khi hạn giao hàng chi phối mọi thứ, tôi nhận ra phần lớn niềm vui đến từ sự tự do thử nghiệm."]], [["Getting paid to bake initially gave me a real sense of validation.", "Ban đầu, được trả tiền làm bánh khiến tôi cảm thấy khả năng của mình được công nhận."], ["It was the repetition, though, that eventually took the fun out of it.", "Tuy nhiên, chính sự lặp lại dần làm mất đi niềm vui."], ["For example, I once had to bake the same cake twenty times for an order.", "Chẳng hạn có lần tôi phải làm cùng một loại bánh hai mươi lần cho một đơn hàng."], ["Once deadlines took over, I realised how much of the pleasure had come from being free to experiment.", "Khi hạn giao hàng chi phối mọi thứ, tôi nhận ra phần lớn niềm vui đến từ sự tự do thử nghiệm."]]], [[["I like doing things for fun.", "Tôi thích làm những việc khiến mình vui."], ["I do not need a prize.", "Tôi không cần phần thưởng."]], [["I like doing things for fun.", "Tôi thích làm những việc khiến mình vui."], ["I do not need a prize.", "Tôi không cần phần thưởng."], ["For instance, I play the piano even when nobody is listening.", "Chẳng hạn tôi chơi đàn ngay cả khi không ai nghe."]], [["I’d say having time to do something just for fun matters more than ever.", "Tôi cho rằng có thời gian làm điều gì đó chỉ vì vui quan trọng hơn bao giờ hết."], ["For instance, I play the piano even when nobody is listening.", "Chẳng hạn, tôi chơi đàn ngay cả khi không có ai nghe."], ["The moment I start treating every spare hour as an investment, I lose the very freedom that makes it restorative.", "Ngay khi coi mỗi giờ rảnh là một khoản đầu tư, tôi đánh mất chính sự tự do giúp mình hồi phục."]], [["I think leisure becomes especially valuable when almost everything else is measured in terms of output.", "Tôi nghĩ thời gian thư giãn đặc biệt quý khi hầu như mọi thứ khác đều được đo bằng kết quả."], ["There’s a particular pleasure in doing something that never has to be shown to anyone.", "Có một niềm vui riêng khi làm điều chẳng cần cho ai xem."], ["For instance, I play the piano even when nobody is listening.", "Chẳng hạn tôi chơi đàn ngay cả khi không ai nghe."], ["The moment I start treating every spare hour as an investment, I lose the very freedom that makes it restorative.", "Ngay khi coi mỗi giờ rảnh là một khoản đầu tư, tôi đánh mất chính sự tự do giúp mình hồi phục."]]], [[["I like mangoes.", "Em thích xoài."], ["They are sweet.", "Xoài có vị ngọt."]], [["I like mangoes.", "Em thích xoài."], ["They are sweet.", "Xoài có vị ngọt."], ["In summer, I eat them with yoghurt.", "Mùa hè em ăn xoài với sữa chua."]], [["I’d probably go for mangoes, especially when they’re in season.", "Tôi có lẽ sẽ chọn xoài, nhất là vào đúng mùa."], ["In summer, I eat them with yoghurt.", "Mùa hè em ăn xoài với sữa chua."], ["The slight tang of the yoghurt balances the sweetness perfectly.", "Vị chua nhẹ của sữa chua cân bằng vị ngọt rất vừa vặn."]], [["Nothing beats a ripe mango on a hot afternoon.", "Không gì bằng một quả xoài chín vào chiều nóng."], ["I’m especially fond of the soft, almost buttery ones my aunt grows.", "Tôi đặc biệt thích những quả mềm mịn gần như bơ do dì tôi trồng."], ["In summer, I like to slice one up and stir it into plain yoghurt.", "Vào mùa hè, tôi thích thái một quả xoài rồi trộn với sữa chua không đường."], ["The slight tang of the yoghurt balances the sweetness perfectly.", "Vị chua nhẹ của sữa chua cân bằng vị ngọt rất vừa vặn."]]], [[["I have bread and eggs.", "Tôi ăn bánh mì và trứng."], ["I drink milk too.", "Tôi còn uống sữa."]], [["I have bread and eggs.", "Tôi ăn bánh mì và trứng."], ["I drink milk too.", "Tôi còn uống sữa."], ["On school days, I make an egg sandwich.", "Vào ngày đi học tôi làm bánh mì kẹp trứng."]], [["Most mornings I keep things simple with bread and eggs.", "Hầu hết các buổi sáng tôi ăn đơn giản với bánh mì và trứng."], ["On school days, I make an egg sandwich.", "Vào ngày đi học tôi làm bánh mì kẹp trứng."], ["It takes minutes to put together and keeps me going until lunch.", "Tôi chỉ mất vài phút để làm mà vẫn no đến trưa."]], [["I’m a creature of habit when it comes to breakfast.", "Tôi ít khi thay đổi món ăn sáng."], ["I like something warm that I can eat on the move.", "Tôi thích một món nóng có thể ăn khi đang di chuyển."], ["On school days, I make an egg sandwich.", "Vào ngày đi học tôi làm bánh mì kẹp trứng."], ["It takes minutes to put together and keeps me going until lunch.", "Tôi chỉ mất vài phút để làm mà vẫn no đến trưa."]]], [[["I can make fried rice.", "Tôi biết làm cơm rang."], ["First, I cook the eggs.", "Đầu tiên tôi chiên trứng."]], [["I can make fried rice.", "Tôi biết làm cơm rang."], ["First, I cook the eggs.", "Đầu tiên tôi chiên trứng."], ["Then I add rice and vegetables.", "Sau đó tôi cho cơm và rau vào."]], [["Fried rice is the dish I’m most confident making, and I always start by cooking the eggs.", "Cơm rang là món tôi tự tin làm nhất và tôi luôn bắt đầu bằng việc chiên trứng."], ["Then I add rice and vegetables.", "Sau đó tôi cho cơm và rau vào."], ["The secret is to use cold rice so the grains stay separate.", "Bí quyết là dùng cơm nguội để hạt cơm tơi."]], [["My go-to dish is fried rice, especially when I’ve got leftovers to use up.", "Món tôi hay làm nhất là cơm rang, nhất là khi còn đồ ăn thừa."], ["I start by scrambling an egg in a hot pan.", "Đầu tiên tôi đảo trứng trong chảo nóng."], ["Then I add rice and vegetables.", "Sau đó tôi cho cơm và rau vào."], ["The secret is to use cold rice so the grains stay separate.", "Bí quyết là dùng cơm nguội để hạt cơm tơi."]]], [[["I remember a picnic by the lake.", "Tôi nhớ buổi dã ngoại bên hồ."], ["We ate sandwiches.", "Chúng tôi ăn bánh mì kẹp."]], [["I remember a picnic by the lake.", "Tôi nhớ buổi dã ngoại bên hồ."], ["We ate sandwiches.", "Chúng tôi ăn bánh mì kẹp."], ["Halfway through lunch, it started to rain.", "Ăn trưa được một nửa thì trời đổ mưa."]], [["I’ll never forget a picnic my family and I had by a lake.", "Tôi sẽ không bao giờ quên buổi dã ngoại cùng gia đình bên hồ."], ["Halfway through lunch, it started to rain.", "Ăn trưa được một nửa thì trời đổ mưa."], ["We ended up huddled under one umbrella, laughing so hard we could barely eat.", "Cuối cùng cả nhóm chụm dưới một chiếc ô, cười đến mức gần như không ăn nổi."]], [["One meal that sticks in my mind is a picnic we had by the lake last spring.", "Bữa ăn tôi nhớ mãi là buổi dã ngoại bên hồ mùa xuân năm ngoái."], ["We’d spent the entire morning looking for the perfect spot, only to have the weather turn on us.", "Chúng tôi mất cả sáng tìm chỗ lý tưởng, vậy mà thời tiết lại trở xấu."], ["Halfway through lunch, it started to rain.", "Ăn trưa được một nửa thì trời đổ mưa."], ["We ended up huddled under one umbrella, laughing so hard we could barely eat.", "Cuối cùng cả nhóm chụm dưới một chiếc ô, cười đến mức gần như không ăn nổi."]]], [[["I like cooking at home.", "Tôi thích nấu ăn ở nhà."], ["I can choose the food.", "Tôi có thể chọn món ăn."]], [["I like cooking at home.", "Tôi thích nấu ăn ở nhà."], ["I can choose the food.", "Tôi có thể chọn món ăn."], ["For example, I can make my soup less salty.", "Chẳng hạn tôi có thể nấu canh nhạt hơn."]], [["I generally prefer cooking at home because I can season everything exactly the way I like it.", "Tôi thường thích nấu ở nhà vì có thể nêm nếm đúng khẩu vị."], ["For example, I can make my soup less salty.", "Chẳng hạn tôi có thể nấu canh nhạt hơn."], ["That said, I’m quite happy to let someone else do the washing-up on Fridays.", "Dù vậy, vào thứ Sáu tôi rất vui khi có người khác lo phần rửa bát."]], [["I’d opt for a home-cooked meal most days, mainly because I can adjust it to my taste.", "Hầu hết các ngày tôi chọn ăn ở nhà vì có thể điều chỉnh món ăn theo khẩu vị."], ["I’m quite sensitive to salt, which can make ordering in restaurants a bit of a gamble.", "Tôi khá nhạy với vị mặn nên gọi món ở nhà hàng cũng hơi may rủi."], ["For example, I can make my soup less salty.", "Chẳng hạn tôi có thể nấu canh nhạt hơn."], ["That said, I’m quite happy to let someone else do the washing-up on Fridays.", "Dù vậy, vào thứ Sáu tôi rất vui khi có người khác lo phần rửa bát."]]], [[["Food makes me feel at home.", "Đồ ăn cho tôi cảm giác như ở nhà."], ["I love my mum’s soup.", "Tôi thích món canh của mẹ."]], [["Food makes me feel at home.", "Đồ ăn cho tôi cảm giác như ở nhà."], ["I love my mum’s soup.", "Tôi thích món canh của mẹ."], ["For example, the smell of ginger reminds me of our kitchen.", "Chẳng hạn mùi gừng gợi tôi nhớ đến căn bếp nhà mình."]], [["For me, food creates a sense of belonging by bringing back memories of family meals.", "Với tôi, món ăn tạo cảm giác thân thuộc bằng cách gợi lại ký ức về những bữa cơm gia đình."], ["For example, the smell of ginger reminds me of our kitchen.", "Chẳng hạn mùi gừng gợi tôi nhớ đến căn bếp nhà mình."], ["Sharing that dish with new friends lets me bring a little of my old life into my new one.", "Chia sẻ món ấy với bạn mới giúp tôi mang một phần cuộc sống cũ vào cuộc sống mới."]], [["A familiar flavour can make a strange place feel like home in an instant.", "Một hương vị quen có thể lập tức khiến nơi xa lạ trở nên thân thuộc."], ["It’s often a single ingredient that brings back an entire scene.", "Thường chỉ một nguyên liệu cũng đủ gợi lại cả một khung cảnh."], ["For example, the smell of ginger reminds me of our kitchen.", "Chẳng hạn mùi gừng gợi tôi nhớ đến căn bếp nhà mình."], ["Sharing that dish with new friends lets me bring a little of my old life into my new one.", "Chia sẻ món ấy với bạn mới giúp tôi mang một phần cuộc sống cũ vào cuộc sống mới."]]], [[["Families cook in different ways.", "Mỗi gia đình có cách nấu riêng."], ["Both ways can be good.", "Cả hai cách đều có thể ngon."]], [["Families cook in different ways.", "Mỗi gia đình có cách nấu riêng."], ["Both ways can be good.", "Cả hai cách đều có thể ngon."], ["For instance, my two grandmothers made completely different versions of the same soup.", "Chẳng hạn bà nội và bà ngoại tôi nấu cùng món canh theo hai cách hoàn toàn khác nhau."]], [["I’d leave that judgement to the people who cook the dish, even if they disagree.", "Tôi sẽ để những người nấu món ấy tự đánh giá, ngay cả khi họ không đồng ý với nhau."], ["For instance, my two grandmothers made completely different versions of the same soup.", "Chẳng hạn bà nội và bà ngoại tôi nấu cùng món canh theo hai cách hoàn toàn khác nhau."], ["Insisting on a single recipe would erase precisely the local variations that keep a tradition alive.", "Khăng khăng giữ một công thức sẽ xóa đi chính những biến thể địa phương nuôi sống truyền thống."]], [["I’m wary of giving any single authority the final say on what counts as authentic.", "Tôi e ngại việc để một bên duy nhất quyết định thế nào là đúng bản sắc."], ["Even within one household, people can have competing ideas of what tastes right.", "Ngay trong một gia đình, mỗi người có thể có quan niệm khác nhau về hương vị chuẩn."], ["For instance, my two grandmothers made completely different versions of the same soup.", "Chẳng hạn bà nội và bà ngoại tôi nấu cùng món canh theo hai cách hoàn toàn khác nhau."], ["Insisting on a single recipe would erase precisely the local variations that keep a tradition alive.", "Khăng khăng giữ một công thức sẽ xóa đi chính những biến thể địa phương nuôi sống truyền thống."]]], [[["Yes, I love the beach.", "Có, em rất thích biển."], ["I like the waves.", "Em thích những con sóng."]], [["Yes, I love the beach.", "Có, em rất thích biển."], ["I like the waves.", "Em thích những con sóng."], ["In the morning, I look for shells.", "Buổi sáng em đi tìm vỏ sò."]], [["I do, particularly early in the day when the beach is still quiet.", "Có, nhất là đầu ngày khi bãi biển còn yên tĩnh."], ["In the morning, I look for shells.", "Buổi sáng em đi tìm vỏ sò."], ["There’s something wonderfully calming about having the shoreline almost to yourself.", "Cảm giác gần như có cả bờ biển cho riêng mình thật yên bình."]], [["I love the beach, particularly just after sunrise.", "Tôi yêu biển, nhất là ngay sau bình minh."], ["By midday the place is packed, so I try to beat the crowds.", "Đến trưa nơi đó đông nghịt nên tôi cố đến trước đám đông."], ["In the morning, I look for shells.", "Buổi sáng em đi tìm vỏ sò."], ["There’s something wonderfully calming about having the shoreline almost to yourself.", "Cảm giác gần như có cả bờ biển cho riêng mình thật yên bình."]]], [[["I want to go to Huế.", "Tôi muốn đến Huế."], ["I like old buildings.", "Tôi thích những công trình cổ."]], [["I want to go to Huế.", "Tôi muốn đến Huế."], ["I like old buildings.", "Tôi thích những công trình cổ."], ["First, I want to visit the Imperial City.", "Đầu tiên tôi muốn tham quan Hoàng thành."]], [["I’d love to visit Huế because I’ve always been interested in historic buildings.", "Tôi rất muốn đến Huế vì từ lâu tôi đã thích các công trình lịch sử."], ["First, I want to visit the Imperial City.", "Đầu tiên tôi muốn tham quan Hoàng thành."], ["After that, I’d love to wander through the little streets by the river without a map.", "Sau đó tôi muốn thong thả đi dọc các phố nhỏ ven sông mà không cần bản đồ."]], [["Huế has been on my wish list for years.", "Tôi đã muốn đến Huế từ nhiều năm nay."], ["What appeals to me is the contrast between the grandeur of the old capital and the pace of everyday life.", "Điều hấp dẫn tôi là sự tương phản giữa vẻ bề thế của cố đô và nhịp sống hằng ngày."], ["First, I want to visit the Imperial City.", "Đầu tiên tôi muốn tham quan Hoàng thành."], ["After that, I’d love to wander through the little streets by the river without a map.", "Sau đó tôi muốn thong thả đi dọc các phố nhỏ ven sông mà không cần bản đồ."]]], [[["I take a small bag.", "Tôi mang một chiếc túi nhỏ."], ["I pack clothes and water.", "Tôi xếp quần áo và nước uống."]], [["I take a small bag.", "Tôi mang một chiếc túi nhỏ."], ["I pack clothes and water.", "Tôi xếp quần áo và nước uống."], ["I also take a light raincoat.", "Tôi còn mang theo áo mưa mỏng."]], [["I usually manage with a small backpack, a few clothes and a bottle of water.", "Tôi thường chỉ cần một ba lô nhỏ, vài bộ quần áo và một chai nước."], ["I also take a light raincoat.", "Tôi còn mang theo áo mưa mỏng."], ["Having been caught in a downpour once, I’d sooner leave my camera at home than forget that raincoat.", "Từng mắc mưa lớn một lần, tôi thà để máy ảnh ở nhà còn hơn quên áo mưa."]], [["I try to travel light, so everything has to fit into one backpack.", "Tôi cố đi thật gọn nên mọi thứ phải vừa một chiếc ba lô."], ["I usually take a change of clothes, a water bottle and very little else.", "Tôi thường mang một bộ đồ thay, một chai nước và rất ít thứ khác."], ["The one extra thing I always make room for is a light raincoat.", "Món đồ bổ sung duy nhất tôi luôn dành chỗ là một chiếc áo mưa mỏng."], ["Having been caught in a downpour once, I’d sooner leave my camera at home than forget that raincoat.", "Từng mắc mưa lớn một lần, tôi thà để máy ảnh ở nhà còn hơn quên áo mưa."]]], [[["I went to Đà Nẵng last summer.", "Hè năm ngoái tôi đến Đà Nẵng."], ["I went with my family.", "Tôi đi cùng gia đình."]], [["I went to Đà Nẵng last summer.", "Hè năm ngoái tôi đến Đà Nẵng."], ["I went with my family.", "Tôi đi cùng gia đình."], ["One morning, we watched the sun rise over the sea.", "Một sáng cả nhà ngắm mặt trời mọc trên biển."]], [["Last summer I had a lovely break in Đà Nẵng with my family.", "Hè năm ngoái tôi có kỳ nghỉ rất vui ở Đà Nẵng cùng gia đình."], ["One morning, we watched the sun rise over the sea.", "Một sáng cả nhà ngắm mặt trời mọc trên biển."], ["Looking back, it’s the silence we shared on that beach that I remember best.", "Nghĩ lại, điều tôi nhớ nhất là khoảnh khắc cả nhà cùng lặng yên trên bãi biển ấy."]], [["The trip I remember most vividly is a family holiday in Đà Nẵng last summer.", "Chuyến đi tôi nhớ rõ nhất là kỳ nghỉ gia đình ở Đà Nẵng hè năm ngoái."], ["We’d planned a packed itinerary, but the highlight was entirely spontaneous.", "Chúng tôi đã lên lịch dày đặc nhưng kỷ niệm đẹp nhất lại đến hoàn toàn ngẫu hứng."], ["One morning, we watched the sun rise over the sea.", "Một sáng cả nhà ngắm mặt trời mọc trên biển."], ["Looking back, it’s the silence we shared on that beach that I remember best.", "Nghĩ lại, điều tôi nhớ nhất là khoảnh khắc cả nhà cùng lặng yên trên bãi biển ấy."]]], [[["I go back for the people.", "Tôi quay lại vì con người nơi đó."], ["They make me feel welcome.", "Họ khiến tôi cảm thấy được chào đón."]], [["I go back for the people.", "Tôi quay lại vì con người nơi đó."], ["They make me feel welcome.", "Họ khiến tôi cảm thấy được chào đón."], ["For example, a café owner in Huế remembered my name a year later.", "Chẳng hạn một chủ quán ở Huế vẫn nhớ tên tôi sau một năm."]], [["For me, it’s usually the people who make a place worth revisiting.", "Với tôi, chính con người thường khiến một nơi đáng để quay lại."], ["For example, a café owner in Huế remembered my name a year later.", "Chẳng hạn một chủ quán ở Huế vẫn nhớ tên tôi sau một năm."], ["That small gesture made the city feel less like a destination and more like a place I belonged.", "Cử chỉ nhỏ ấy khiến thành phố giống một nơi tôi thuộc về hơn là một điểm du lịch."]], [["What draws me back is the feeling that I’ve made a genuine connection with someone there.", "Điều kéo tôi trở lại là cảm giác đã thực sự gắn bó với một người ở đó."], ["It’s rarely the landmarks themselves that make me book a second trip.", "Hiếm khi chính các địa danh khiến tôi đặt chuyến đi thứ hai."], ["For example, a café owner in Huế remembered my name a year later.", "Chẳng hạn một chủ quán ở Huế vẫn nhớ tên tôi sau một năm."], ["That small gesture made the city feel less like a destination and more like a place I belonged.", "Cử chỉ nhỏ ấy khiến thành phố giống một nơi tôi thuộc về hơn là một điểm du lịch."]]], [[["Cities can listen to local people.", "Các thành phố có thể lắng nghe người dân."], ["They need quiet streets.", "Người dân cần đường phố yên tĩnh."]], [["Cities can listen to local people.", "Các thành phố có thể lắng nghe người dân."], ["They need quiet streets.", "Người dân cần đường phố yên tĩnh."], ["For instance, tour buses could stop outside residential areas.", "Chẳng hạn xe du lịch có thể dừng ngoài khu dân cư."]], [["I think cities should plan tourist routes with local residents in mind.", "Tôi nghĩ các thành phố nên tính đến người dân khi quy hoạch tuyến du lịch."], ["For instance, tour buses could stop outside residential areas.", "Chẳng hạn xe du lịch có thể dừng ngoài khu dân cư."], ["That would preserve access for visitors while sparing residents much of the noise.", "Như vậy khách vẫn có thể đến tham quan mà cư dân đỡ phải chịu tiếng ồn."]], [["I’d give residents a say in where tourism is allowed to expand.", "Tôi sẽ để cư dân có tiếng nói trong việc chọn nơi phát triển du lịch."], ["Often a small change to the way visitors move around can make a disproportionate difference.", "Đôi khi chỉ một thay đổi nhỏ trong cách du khách di chuyển cũng đem lại hiệu quả lớn."], ["For instance, tour buses could stop outside residential areas.", "Chẳng hạn xe du lịch có thể dừng ngoài khu dân cư."], ["That would preserve access for visitors while sparing residents much of the noise.", "Như vậy khách vẫn có thể đến tham quan mà cư dân đỡ phải chịu tiếng ồn."]]], [[["Yes, but we need clear rules.", "Có, nhưng chúng ta cần quy định rõ ràng."], ["Visitors can help local shops.", "Du khách có thể ủng hộ cửa hàng địa phương."]], [["Yes, but we need clear rules.", "Có, nhưng chúng ta cần quy định rõ ràng."], ["Visitors can help local shops.", "Du khách có thể ủng hộ cửa hàng địa phương."], ["For example, hotels could buy food directly from nearby farms.", "Chẳng hạn khách sạn có thể mua thực phẩm trực tiếp từ nông trại gần đó."]], [["I think it’s possible as long as local businesses benefit from tourism as well.", "Tôi nghĩ điều đó khả thi miễn là doanh nghiệp địa phương cũng được hưởng lợi từ du lịch."], ["For example, hotels could buy food directly from nearby farms.", "Chẳng hạn khách sạn có thể mua thực phẩm trực tiếp từ nông trại gần đó."], ["The real test is whether those farmers can negotiate fair prices when a single hotel chain becomes their biggest customer.", "Điều cần xem xét là liệu nông dân có thương lượng được mức giá công bằng khi một chuỗi khách sạn trở thành khách hàng lớn nhất hay không."]], [["I think ethical tourism can work at scale, provided local communities retain real bargaining power.", "Tôi nghĩ du lịch có trách nhiệm có thể triển khai rộng nếu cộng đồng địa phương thực sự có quyền thương lượng."], ["That means looking beyond how much visitors spend and asking who actually benefits.", "Điều đó có nghĩa là ngoài mức chi tiêu của du khách, ta cần xem ai thật sự hưởng lợi."], ["For example, hotels could buy food directly from nearby farms.", "Chẳng hạn khách sạn có thể mua thực phẩm trực tiếp từ nông trại gần đó."], ["The real test is whether those farmers can negotiate fair prices when a single hotel chain becomes their biggest customer.", "Điều cần xem xét là liệu nông dân có thương lượng được mức giá công bằng khi một chuỗi khách sạn trở thành khách hàng lớn nhất hay không."]]], [[["I have two books.", "Em có hai quyển sách."], ["I have a pencil too.", "Em còn có một chiếc bút chì."]], [["I have two books.", "Em có hai quyển sách."], ["I have a pencil too.", "Em còn có một chiếc bút chì."], ["I also carry a little notebook.", "Em còn mang một cuốn sổ nhỏ."]], [["I usually carry a couple of books and a pencil case in my school bag.", "Tôi thường mang vài cuốn sách và một hộp bút trong cặp."], ["I also carry a little notebook.", "Em còn mang một cuốn sổ nhỏ."], ["That little notebook is where I jot down words I hear on the way to school.", "Cuốn sổ nhỏ ấy là nơi tôi ghi lại những từ nghe được trên đường đi học."]], [["My school bag is surprisingly light because I only carry the essentials.", "Cặp tôi nhẹ bất ngờ vì tôi chỉ mang đồ thiết yếu."], ["On a typical day that means two textbooks and a pencil case.", "Thông thường tôi mang hai cuốn sách giáo khoa và một hộp bút."], ["I also carry a little notebook.", "Em còn mang một cuốn sổ nhỏ."], ["That little notebook is where I jot down words I hear on the way to school.", "Cuốn sổ nhỏ ấy là nơi tôi ghi lại những từ nghe được trên đường đi học."]]], [[["I like my classmates.", "Tôi thích các bạn cùng lớp."], ["They help me.", "Các bạn giúp đỡ tôi."]], [["I like my classmates.", "Tôi thích các bạn cùng lớp."], ["They help me.", "Các bạn giúp đỡ tôi."], ["For example, my friend helps me say new words.", "Chẳng hạn bạn tôi giúp tôi đọc từ mới."]], [["What I like best is that my classmates are always willing to lend a hand.", "Điều tôi thích nhất là các bạn trong lớp luôn sẵn lòng giúp đỡ."], ["For example, my friend helps me say new words.", "Chẳng hạn bạn tôi giúp tôi đọc từ mới."], ["Knowing nobody will laugh if I stumble makes me much more willing to speak up.", "Biết không ai cười nếu tôi nói vấp khiến tôi mạnh dạn phát biểu hơn nhiều."]], [["What I appreciate most about my class is how supportive everyone is.", "Điều tôi quý nhất ở lớp mình là mọi người luôn giúp đỡ nhau."], ["It’s particularly noticeable when someone is struggling to find the right words.", "Điều ấy thể hiện rõ khi ai đó loay hoay tìm cách diễn đạt."], ["For example, my friend helps me say new words.", "Chẳng hạn bạn tôi giúp tôi đọc từ mới."], ["Knowing nobody will laugh if I stumble makes me much more willing to speak up.", "Biết không ai cười nếu tôi nói vấp khiến tôi mạnh dạn phát biểu hơn nhiều."]]], [[["First, I show a picture.", "Đầu tiên tôi cho xem một bức tranh."], ["Then I say the word.", "Sau đó tôi đọc từ đó."], ["Next, we say it together.", "Tiếp theo chúng tôi cùng đọc từ đó."]], [["First, I show a picture.", "Đầu tiên tôi cho xem một bức tranh."], ["Then I say the word.", "Sau đó tôi đọc từ đó."], ["Next, I ask my friend to use it in a sentence.", "Tiếp theo tôi yêu cầu bạn đặt câu với từ đó."]], [["First, I show a picture and say the word aloud so my friend can connect the sound with the meaning.", "Đầu tiên tôi cho xem tranh và đọc từ để bạn tôi liên hệ âm với nghĩa."], ["Next, I ask my friend to use it in a sentence.", "Tiếp theo tôi yêu cầu bạn đặt câu với từ đó."], ["Hearing their own example tells me far more than simply asking if they understand.", "Nghe ví dụ của người học giúp tôi biết nhiều hơn hẳn việc chỉ hỏi họ có hiểu không."]], [["I start by tying the new word to a picture or a familiar situation.", "Tôi bắt đầu bằng cách gắn từ mới với hình ảnh hoặc tình huống quen thuộc."], ["Once the meaning is clear, I model the pronunciation.", "Khi nghĩa đã rõ, tôi đọc mẫu cách phát âm."], ["Next, I ask my friend to use it in a sentence.", "Tiếp theo tôi yêu cầu bạn đặt câu với từ đó."], ["Hearing their own example tells me far more than simply asking if they understand.", "Nghe ví dụ của người học giúp tôi biết nhiều hơn hẳn việc chỉ hỏi họ có hiểu không."]]], [[["First, find a partner.", "Đầu tiên hãy tìm một bạn cùng chơi."], ["Next, pick a card.", "Tiếp theo hãy chọn một thẻ."], ["Then draw the word and let your partner guess.", "Sau đó vẽ từ trên thẻ để bạn đoán."]], [["First, find a partner.", "Đầu tiên hãy tìm một bạn cùng chơi."], ["Next, pick a card.", "Tiếp theo hãy chọn một thẻ."], ["Then draw the word and let your partner guess.", "Sau đó vẽ từ trên thẻ để bạn đoán."], ["Finally, swap roles and see how many words you can guess in a minute.", "Cuối cùng đổi vai và xem các em đoán được bao nhiêu từ trong một phút."]], [["The aim of the game is to get your partner to guess a word without saying it yourself.", "Mục tiêu là làm cho bạn cùng chơi đoán được từ mà mình không nói ra từ đó."], ["First, find a partner.", "Đầu tiên hãy tìm một bạn cùng chơi."], ["Next, pick a card.", "Tiếp theo hãy chọn một thẻ."], ["Then draw the word and let your partner guess.", "Sau đó vẽ từ trên thẻ để bạn đoán."], ["Finally, swap roles and see how many words you can guess in a minute.", "Cuối cùng đổi vai và xem các em đoán được bao nhiêu từ trong một phút."]], [["We’re going to play a guessing game in pairs.", "Chúng ta sẽ chơi trò đoán từ theo cặp."], ["First, pick a card without showing it to your partner.", "Đầu tiên, hãy chọn một thẻ và đừng cho bạn cùng chơi xem."], ["Then draw the word and let your partner guess.", "Sau đó vẽ từ trên thẻ để bạn đoán."], ["Finally, swap roles and see how many words you can guess in a minute.", "Cuối cùng đổi vai và xem các em đoán được bao nhiêu từ trong một phút."]]], [[["I give the student time.", "Tôi cho học sinh thời gian."], ["Then we practise together.", "Sau đó chúng tôi luyện cùng nhau."]], [["I give the student time.", "Tôi cho học sinh thời gian."], ["Then we practise together.", "Sau đó chúng tôi luyện cùng nhau."], ["For example, I let them rehearse with a friend first.", "Chẳng hạn tôi để em tập trước với một người bạn."]], [["I’d give a shy student a chance to practise before asking them to speak in front of everyone.", "Tôi sẽ cho một học sinh nhút nhát tập trước khi yêu cầu em nói trước cả lớp."], ["For example, I let them rehearse with a friend first.", "Chẳng hạn tôi để em tập trước với một người bạn."], ["Once they’ve had a small success, I invite them to share just one idea with the class.", "Khi em đã có một thành công nhỏ, tôi mời em chia sẻ một ý với cả lớp."]], [["I’d lower the pressure by giving the learner a chance to rehearse in private.", "Tôi sẽ giảm áp lực bằng cách cho người học cơ hội tập riêng."], ["The idea is to separate the challenge of finding the words from the pressure of having an audience.", "Mục đích là tách khó khăn khi tìm từ khỏi áp lực phải nói trước người khác."], ["For example, I let them rehearse with a friend first.", "Chẳng hạn tôi để em tập trước với một người bạn."], ["Once they’ve had a small success, I invite them to share just one idea with the class.", "Khi em đã có một thành công nhỏ, tôi mời em chia sẻ một ý với cả lớp."]]], [[["I listen first.", "Tôi lắng nghe trước."], ["Then I help the student.", "Sau đó tôi hỗ trợ học sinh."]], [["I listen first.", "Tôi lắng nghe trước."], ["Then I help the student.", "Sau đó tôi hỗ trợ học sinh."], ["For example, I write down a mistake and discuss it after the activity.", "Chẳng hạn tôi ghi lại lỗi và thảo luận sau hoạt động."]], [["I prefer to give feedback afterwards so students can focus on getting their ideas across.", "Tôi thích nhận xét sau để học sinh có thể tập trung truyền đạt ý tưởng."], ["For example, I write down a mistake and discuss it after the activity.", "Chẳng hạn tôi ghi lại lỗi và thảo luận sau hoạt động."], ["That way, learners can finish a thought without losing the thread of what they were saying.", "Như thế người học có thể diễn đạt trọn ý mà không bị đứt mạch."]], [["Unless an error gets in the way of meaning, I tend to save feedback until the conversation is over.", "Trừ khi lỗi gây khó hiểu, tôi thường để phần nhận xét đến cuối cuộc trò chuyện."], ["There’s a difference between noticing a mistake and needing to act on it immediately.", "Nhận thấy lỗi là một chuyện, cần sửa ngay hay không lại là chuyện khác."], ["For example, I write down a mistake and discuss it after the activity.", "Chẳng hạn tôi ghi lại lỗi và thảo luận sau hoạt động."], ["That way, learners can finish a thought without losing the thread of what they were saying.", "Như thế người học có thể diễn đạt trọn ý mà không bị đứt mạch."]]], [[["Tests can help us learn.", "Bài kiểm tra có thể giúp chúng ta học."], ["But we need time to talk too.", "Nhưng chúng ta cũng cần thời gian trò chuyện."]], [["Tests can help us learn.", "Bài kiểm tra có thể giúp chúng ta học."], ["But we need time to talk too.", "Nhưng chúng ta cũng cần thời gian trò chuyện."], ["For instance, I sometimes let a class debate a question without awarding marks.", "Chẳng hạn đôi khi tôi để cả lớp tranh luận mà không cho điểm."]], [["I think assessment should guide a lesson, but students also need opportunities to speak freely.", "Tôi nghĩ việc đánh giá nên định hướng tiết học nhưng học sinh cũng cần cơ hội tự do phát biểu."], ["For instance, I sometimes let a class debate a question without awarding marks.", "Chẳng hạn đôi khi tôi để cả lớp tranh luận mà không cho điểm."], ["When there’s no score at stake, students are often more willing to risk a genuinely original answer.", "Khi không chịu áp lực điểm số, học sinh thường sẵn sàng thử đưa ra câu trả lời thực sự độc đáo."]], [["Assessment should inform what we practise without dictating every exchange in the classroom.", "Đánh giá nên định hướng nội dung luyện tập mà không chi phối mọi trao đổi trong lớp."], ["If every contribution is graded, even a lively discussion can turn into a series of rehearsed answers.", "Nếu mọi ý kiến đều bị chấm điểm, ngay cả cuộc thảo luận sôi nổi cũng có thể biến thành chuỗi câu trả lời học sẵn."], ["For instance, I sometimes let a class debate a question without awarding marks.", "Chẳng hạn đôi khi tôi để cả lớp tranh luận mà không cho điểm."], ["When there’s no score at stake, students are often more willing to risk a genuinely original answer.", "Khi không chịu áp lực điểm số, học sinh thường sẵn sàng thử đưa ra câu trả lời thực sự độc đáo."]]]]
+const bands=['A1','Band 5','Band 7','Band 9']
+const targets=['Pre-A1','A1','A2','B1','B2','C1','C2',...Array.from({length:13},(_,i)=>'Band '+(3+i/2).toFixed(1))];let target='A1';try{const t=localStorage.getItem('speakupDetailedTarget');if(targets.includes(t))target=t}catch{}
+function targetGroup(t){return t.startsWith('Band ')?(Number(t.slice(5))<4?0:Number(t.slice(5))<6?1:Number(t.slice(5))<8?2:3):[0,0,0,1,2,3,3][targets.indexOf(t)]||0}
+let band=targetGroup(target),viewMode='model',activeLines=[],wordHTML='',playID=0,follow=false
+
+const frames=[
+'I want to talk about …|Tôi muốn nói về …;First, …|Đầu tiên, …;Then …|Sau đó …;Finally, …|Cuối cùng, …',
+'Today I want to talk about …|Hôm nay tôi muốn nói về …;First of all, …|Trước hết, …;Next, …|Tiếp theo, …;In addition, …|Ngoài ra, …;Finally, …|Cuối cùng, …',
+'What comes to mind is …|Điều tôi nghĩ đến là …;The main reason is that …|Lý do chính là …;For instance, …|Chẳng hạn, …;That said, …|Dù vậy, …;That’s why …|Đó là lý do …',
+'What strikes me most is …|Điều khiến tôi ấn tượng nhất là …;To put that in context, …|Để làm rõ bối cảnh, …;A case in point is …|Một ví dụ điển hình là …;On reflection, …|Khi nhìn lại, …;Ultimately, …|Xét cho cùng, …'
+]
+function splitPairs(s){return s.split(';').filter(Boolean).map(v=>v.split('|').map(p=>p.trim()))}
+const linkRE=/\b(first of all|the first thing I do|today I want to talk about|what I like most|on a typical weekday|for example|for instance|by the time|after that|afterwards|that way|in addition|that said|in fact|these days|looking back|even so|even if|as a result|at first|on Sundays|on weekdays|on the way|once|while|when|because|which is why|that’s when|then|next|first|second|finally|so|but|although|unless|provided|whereas|after|what draws me back|ultimately|on reflection|from there|to put that in context|the main reason is that|a case in point is|what comes to mind is|what strikes me most is|that’s why|in the morning|one morning|oddly enough|in summer|fast forward|the trick is|the real test is|the moment|what stayed with me|the secret is|what I treasure most|what appeals to me|what I appreciate most|what I’d resist|as soon as)\b/gi
+function markLinks(en){
+ let out='',i=0
+ for(const m of en.matchAll(linkRE)){out+=esc(en.slice(i,m.index))+'<mark>'+esc(m[0])+'</mark>';i=m.index+m[0].length}
+ return out+esc(en.slice(i))
+}
+function haltGuide(){
+ playID++;window.speechSynthesis?.cancel()
+ document.querySelectorAll('#list .reading').forEach(e=>e.classList.remove('reading'))
+ if($('allPlay'))$('allPlay').dataset.busy='0';if($('allPlay'))$('allPlay').innerHTML=icon('speaker')+'Nghe cả bài'
+}
+function playGuide(i,all){
+ const was=$('allPlay').dataset.busy==='1';haltGuide()
+ if(all&&was)return
+ pause()
+ const id=playID
+ function readOne(n){
+ if(id!==playID)return
+ const el=$('list').children[n]
+ if(!el||!activeLines[n]){haltGuide();return}
+ el.classList.add('reading')
+ const box=$('list');box.scrollTop=Math.max(0,el.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-6)
+ $('allPlay').innerHTML=icon('stop')+'Dừng nghe';$('allPlay').dataset.busy='1'
+ const u=speak(activeLines[n][0],accent,true)
+ if(!u){haltGuide();return}
+ u.onend=()=>{if(id!==playID)return;el.classList.remove('reading');if(all&&n+1<activeLines.length)setTimeout(()=>readOne(n+1),280);else haltGuide()}
+ const fail=u.onerror;u.onerror=e=>{if(id===playID){fail(e);haltGuide()}}
+ }
+ readOne(i)
+}
+function displayModel(){
+ haltGuide()
+ const ref=topics.indexOf(current)*7+level.selectedIndex,lesson=current[11],built=ref>=0&&ref<42
+ const authored=lesson?.scripts?.[band]
+ activeLines=authored?authored.split('\n').map(x=>x.split('|')):built?modelBank[ref][band]:splitPairs(frames[band])
+ const template=!built&&!authored
+ $('sideTitle').innerHTML=icon('book')+' Bài nói mẫu'
+ $('stem').innerHTML='<label for="targetSelect">Mục tiêu bài nói</label><select id="targetSelect"><optgroup label="CEFR">'+targets.slice(0,7).map(t=>'<option>'+t+'</option>').join('')+'</optgroup><optgroup label="IELTS Speaking">'+targets.slice(7).map(t=>'<option>'+t+'</option>').join('')+'</optgroup></select><div id="targetNote"></div><div id="guideActions"><button id="allPlay" class="mint">'+icon('speaker')+'Nghe cả bài</button><button id="switchList" class="outline">'+(viewMode==='model'?'Từ vựng':'Bài mẫu')+'</button></div>'
+ $('targetSelect').value=target
+ const tips=['Dùng cụm từ ngắn, trả lời trực tiếp, phát âm rõ.','Nói câu đơn, thêm một chi tiết quen thuộc.','Nối câu đơn bằng and, but, because; luyện trọng âm.','Mở rộng bằng lý do và ví dụ; giảm ngập ngừng.','Dùng câu phức chính xác, diễn đạt lại khi thiếu từ.','Phát triển ý tự nhiên, dùng từ đúng sắc thái và ngữ điệu.','Diễn đạt linh hoạt, chính xác và mạch lạc trong nhiều ngữ cảnh.']
+ const bt=['Trả lời câu hỏi bằng cụm từ quen thuộc.','Hoàn thành câu đơn, giảm khoảng dừng dài.','Nối hai ý đơn giản và giữ lời nói dễ hiểu.','Thêm lý do ngắn, luyện âm cuối.','Phát triển câu trả lời bằng ví dụ cụ thể.','Tăng độ dài hợp lý, thử diễn đạt lại.','Kết hợp câu đơn và câu phức, duy trì mạch nói.','Giảm lỗi lặp lại, dùng từ theo cụm tự nhiên.','Phát triển ý linh hoạt, kiểm soát câu phức.','Tăng độ chính xác, tránh từ nối máy móc.','Dùng từ chính xác, duy trì ngữ điệu tự nhiên.','Tinh chỉnh sắc thái, giảm lỗi hiếm gặp.','Diễn đạt tự nhiên, chính xác và linh hoạt.']
+ $('targetNote').textContent=(target.startsWith('Band ')?bt[Math.round((Number(target.slice(5))-3)*2)]:tips[targets.indexOf(target)])+' • Bài mẫu nhóm '+bands[band]+' (tham khảo, chưa phải bài riêng cho từng mức).'
+ if(matchMedia('(max-width:800px)').matches){
+ const tip=$('targetNote').textContent
+ $('targetNote').innerHTML='<details><summary>Mẫu '+esc(bands[band])+' · Chi tiết</summary>'+esc(tip)+'</details>'
+ }
+ $('targetSelect').onchange=e=>{target=e.target.value;band=targetGroup(target);viewMode='model';try{localStorage.setItem('speakupDetailedTarget',target)}catch{}displayModel()}
+ $('switchList').onclick=()=>{viewMode=viewMode==='model'?'words':'model';displayModel()}
+ $('allPlay').onclick=()=>playGuide(0,true)
+ $('allPlay').hidden=viewMode!=='model'||template
+ const list=$('list')
+ if(viewMode==='words'){
+ list.innerHTML=wordHTML
+ }else{
+ list.innerHTML=activeLines.map(([en,vi],i)=>'<div class="entry segment"><div class="part">'+(i===0?'Mở ý':i===activeLines.length-1?'Kết ý':/for (example|instance)|last |one morning/i.test(en)?'Ví dụ':'Phát triển ý')+'</div><div class="flex"><div class="grow"><b lang="en">'+markLinks(en)+'</b><small>'+esc(vi)+'</small></div><button aria-label="Nghe câu '+(i+1)+'">'+icon('speaker')+'</button></div></div>').join('')
+ list.querySelectorAll('.segment button').forEach((b,i)=>b.onclick=()=>playGuide(i,false))
+ if(template){
+ $('sideTitle').innerHTML=icon('book')+' Khung nói tự điền'
+ list.insertAdjacentHTML('beforeend','<p class="hint">Dùng ý bên dưới để điền vào chỗ trống. Chọn những cách nối phù hợp với câu hỏi.</p>'+(lesson?.model?'<div class="entry">'+esc(lesson.model)+'<button data-read="'+esc(lesson.model)+'">Nghe bài của thầy</button></div>':'')+wordHTML)
+ }
+ list.insertAdjacentHTML('beforeend','<div class="coach"><b>Thử nói theo cách của bạn</b><p>'+['Thay một chi tiết bằng thông tin thật của em. Kể các việc theo thứ tự.','Nêu ý chính rồi thêm một lý do hoặc ví dụ. Không cần bắt đầu mọi câu bằng từ nối.','Dùng chi tiết cụ thể để làm rõ câu trước. Thử kết lại bằng cảm nhận của bạn.','Thử diễn đạt cùng ý theo cách khác. Dùng ngữ điệu và những từ gợi lại ý trước để chuyển ý tự nhiên.'][band]+'</p><small>A1 là mức CEFR. Các band là mục tiêu luyện tập, không phải điểm thi.</small></div>')
+ }
+ list.scrollTop=0
+}
+
+function drawGuide(){
+ const idx=topics.indexOf(current),l=level.selectedIndex
+ let pairs=(lines[idx]?lines[idx]+';':'')+current[3]
+ if(current===custom){
+ const keys=[/morning|routine|wake|breakfast|daily|buổi sáng/i,/family|sister|parents|gia đình/i,/hobby|hobbies|free time|sport|sở thích/i,/meal|food|cook|món ăn/i,/travel|trip|holiday|du lịch/i,/school|class|teach|học sinh/i]
+ const match=keys.findIndex(re=>re.test($('question').textContent+' '+$('viet').textContent))
+ if(match>=0)pairs=lines[match]+';'+topics[match][3]
+}
+ if(idx===0&&l>=3)pairs='I tend to plan ahead.|Tôi thường lên kế hoạch trước.;On weekdays, I stick to a routine.|Ngày thường, tôi theo một nếp sinh hoạt cố định.;A flexible schedule leaves room for creativity.|Lịch linh hoạt tạo điều kiện cho sự sáng tạo.;'+pairs
+ wordHTML=phrases((pairs+';'+starters[l]).split(';').filter(Boolean).map(x=>x.split('|')))
+ viewMode='model';displayModel()
+}
+const rpc=(name,...args)=>new Promise((ok,bad)=>google.script.run.withSuccessHandler(ok).withFailureHandler(bad)[name](...args))
+const studentPage=document.body.dataset.entry==='student'||(!gas&&new URLSearchParams(location.search).get('role')==='student')
+const groupId=gas?document.body.dataset.group||'main':new URLSearchParams(location.search).get('lop')||'main'
+document.body.classList.toggle('student',studentPage)
+let data={names:[],lessons:[],drafts:[],theme:{},work:[],rev:1},token='',who='',teacherLogin=!studentPage,tab=0
+const fonts=['Segoe UI','Arial','Tahoma','Verdana','Georgia','Times New Roman','Trebuchet MS','Courier New']
+const groups=[
+ ['Logo và thương hiệu','.mark,.mark span,.mark small','#00796e'],['Chữ giao diện','body,button:not(.primary),select,input,textarea,dialog,.muted,small','#17363e'],['Câu hỏi','#question','#132f37'],['Nghĩa tiếng Việt','#viet,#list small','#56646a'],['Câu gợi ý','#guide h2,#stem,#list b','#006a61'],['Đồng hồ và trạng thái','#timer,#state','#17363e'],['Chữ sửa đúng','.good','#00734c'],['Chữ cần sửa','.wrong','#b53430']]
+const colors=[['Nền trang','body','#f3f8f8'],['Nền nội dung','.card,.studio,#review,header,dialog,.bottom','#ffffff'],['Nền câu hỏi','.hero','#fff1d8'],['Mic và nút chính','#mic,.primary,.accent [aria-pressed=true]','#008878'],['Nền gợi ý','#guide','#ffffff']]
+const defaultMark=document.querySelector('.mark div').innerHTML
+function skin(t={}){
+ let css=''
+ groups.forEach((g,i)=>{
+ const f=fonts.includes(t['f'+i])?t['f'+i]:'Segoe UI'
+ const c=t['c'+i],z=Number(t['s'+i])
+ if(c||t['f'+i]||z)css+=g[1]+'{'+(/^#[a-f0-9]{6}$/i.test(c)?'color:'+c+'!important;':'')+(t['f'+i]?'font-family:"'+f+'",sans-serif!important;':'')+(z>=12&&z<=50?'font-size:'+z+'px!important;':'')+'}'
+ })
+ colors.forEach((g,i)=>{const v=t['b'+i];if(/^#[a-f0-9]{6}$/i.test(v))css+=g[1]+'{background:'+v+'!important}'})
+ if(t.b3)css+='.live #mic{background:#cc4635!important}'
+ if(t.b2||t.hide)css+='.art{display:none}'
+ if(/^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(t.bg))css+='body{background-image:url('+t.bg+')!important;background-size:cover!important}'
+ $('skin').textContent=css
+ document.querySelector('.mark div').innerHTML=t.brand?esc(t.brand)+'<small>Tiếng Anh Thầy Trường</small>':defaultMark
+ document.querySelector('.logo path').setAttribute('fill',t.c0||'#008877')
+}
+function applyData(){
+ skin(data.theme);teacherCount()
+ const prev=current?.[11]?.id,old=topic.value
+ topics.splice(basics)
+ for(const x of data.lessons)topics.push([x.name,x.level+' · Speaking','',x.pairs.trim().split('\n').join(';'),...Array(7).fill([x.q,x.v,x.pairs.split('|')[0]].join('|')),x])
+ topic.innerHTML=''
+ topics.forEach((t,i)=>topic.add(new Option(t[0],i)));topic.add(new Option('Tự nhập câu hỏi…','custom'))
+ topic.value=prev?String(Math.max(0,topics.findIndex(t=>t[11]?.id===prev))):old||'0'
+ if(mode==='ready')init()
+}
+function openRoom(){
+ $('gate').hidden=true;document.body.classList.add('open')
+ $('teacher').hidden=!!who;$('logout').hidden=!gas&&!who
+ $('identity').textContent=who?(data.groupTitle||classes_(data).find(g=>g.id===groupId)?.title||'Lớp')+' · Chào '+who+'!':''
+ applyData()
+}
+function localLoad(){try{return JSON.parse(localStorage.getItem(storageKey))||data}catch{return data}}
+function signOut(){
+ haltGuide()
+ if(mode==='review')reset()
+ log=[];token=who='';teacherLogin=!studentPage;manager.innerHTML='';$('body').innerHTML='';$('tabs').innerHTML='';$('notice').textContent='';$('list').innerHTML='';$('stem').innerHTML='';$('identity').textContent='';$('attachment').value='';$('customQ')?.remove();custom=null;topic.value='0';current=null;data={names:[],lessons:[],drafts:[],theme:{},work:[],rev:1}
+ $('username').value='';document.body.classList.remove('open');$('gate').hidden=false;$('panel').close();$('username').value='';loginFace()
+}
+function loginFace(){
+ $('gateTitle').textContent=studentPage?'Cùng luyện nói nhé!':'Không gian giáo viên'
+ $('gateHint').textContent=studentPage?'Nhập họ tên trong danh sách lớp để bắt đầu.':'Quản lý lớp, soạn bài và nghe bài nói của học sinh.'
+ if(studentPage){
+ const getTitle=gas?rpc('groupTitle',groupId):Promise.resolve(classes_(localLoad()).find(g=>g.id===groupId)?.title)
+ getTitle.then(t=>{$('gateTitle').textContent=t||'Kiểm tra lại link lớp'}).catch(err=>{$('loginError').textContent=err.message})
+ }
+ const label=studentPage?'Họ và tên học sinh':'Mã giáo viên'
+ $('fieldName').textContent=label
+ $('username').type=studentPage?'text':'password'
+ $('username').placeholder=studentPage?'Ví dụ: Nguyễn Minh Anh':'Nhập mã riêng của thầy'
+ $('username').setAttribute('aria-label',label)
+ $('username').autocomplete=studentPage?'off':'current-password'
+ $('enter').textContent=studentPage?'Vào luyện nói':'Đăng nhập giáo viên'
+ document.querySelector('.gateFoot').textContent=!gas?'Bản thử trên máy này. Hãy dùng tên đã thêm trong bản thử giáo viên.':studentPage?'Chưa vào được lớp? Hãy nhờ thầy kiểm tra tên của bạn.':'Sau khi đăng nhập, chọn Link học sinh để gửi đường dẫn riêng cho lớp.'
+ $('loginError').textContent=''
+}
+$('logout').onclick=signOut
+$('sign').onsubmit=async e=>{
+ e.preventDefault();const name=$('username').value.trim()
+ $('enter').disabled=$('role').disabled=true
+ try{
+ if(teacherLogin){data=await rpc('admin',name,'load',{});token=name}
+ else if(gas){data=await rpc('signIn',name,groupId);token=data.token;who=data.name}
+ else{data=localLoad();who=classes_(data).find(g=>g.id===groupId)?.names.find(n=>clean(n)===clean(name));if(!who)throw Error('Tên chưa có trong danh sách.')}
+ $('username').value='';openRoom()
+ }catch(err){$('loginError').textContent=err.message}
+ finally{$('enter').disabled=$('role').disabled=false}
+}
+const clean=s=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase()
+const idNew=()=>Date.now()+'-'+Math.random().toString(36).slice(2)
+const panel=$('panel'),manager=$('manager')
+const notice=m=>$('notice').textContent=m
+const tabs=['Kho bài','Học sinh','Bài nộp','Giao diện','Đồng bộ']
+for(const [id,i] of Object.entries({teacher:0,quickClass:1,quickWork:2,quickBank:0})){
+ $(id).onclick=()=>{if(studentPage||who||gas&&!token)return;panel.showModal();render(i)}
+}
+$('closePanel').onclick=()=>panel.close()
+panel.onclose=()=>skin(data.theme)
+async function action(op,p={}){
+ if(gas)return rpc('admin',token,op,{...p,rev:data.rev})
+ const d=localLoad(),prior=JSON.stringify(d)
+ if(op==='load')return d
+ if(op==='refresh')throw Error('Cập nhật web hoạt động trên bản Apps Script.')
+ if(op==='theme')d.theme=p.theme
+ if(op==='class')saveClass_(d,p)
+ if(op==='names')d.names=p.names
+ if(op==='lesson')d.lessons=[p.lesson,...d.lessons.filter(x=>x.id!==p.lesson.id)]
+ if(op==='remove')d.lessons=d.lessons.filter(x=>x.id!==p.id)
+ if(op==='restore'){const saved=JSON.parse(localStorage.getItem(storageKey+'backup'));if(!saved)throw Error('Chưa có bản sao.');Object.assign(d,{names:saved.names,groups:saved.groups||[],mainTitle:saved.mainTitle||'',theme:saved.theme,lessons:saved.lessons})}
+ if(op==='mark')Object.assign(d.work.find(x=>x.id===p.id),{score:p.score,note:p.note})
+ if(op==='submit')d.work.unshift(p.work)
+ if(!['submit','mark'].includes(op)){localStorage.setItem(storageKey+'backup',prior);d.hasCopy=true}
+ d.rev++;localStorage.setItem(storageKey,JSON.stringify(d));return d
+}
+async function saveChange(op,p={},msg='Đã lưu.'){
+ notice('Đang xử lý…');manager.inert=true;$('tabs').inert=true
+ try{data=await action(op,p);applyData();render(tab);notice(msg)}catch(err){notice(err.message)}
+ finally{manager.inert=false;$('tabs').inert=false}
+}
+function render(i){
+ tab=i;skin(data.theme);notice('');panel.scrollTop=0
+ $('tabs').innerHTML=tabs.map((t,j)=>'<button class="'+(j===i?'mint':'')+'">'+t+(j===2?' ('+data.work.filter(w=>w.score==null).length+')':'')+'</button>').join('')
+ Array.from($('tabs').children).forEach((b,j)=>b.onclick=()=>render(j))
+ ;[libraryView,roster,inbox,settings,syncView][i]()
+}
+function libraryView(){
+ manager.innerHTML='<div class="row"><b>'+data.lessons.length+' đề đã thêm · '+data.drafts.length+' bản nháp</b><button class="primary" id="add">+ Thêm chủ đề</button></div><p class="muted">Chọn một trong 42 câu có sẵn ngoài phòng nói để tạo phiên bản riêng. Nội dung đã đăng hiện ngay trong danh sách chủ đề.</p><button class="mint" id="clone">Soạn từ câu đang mở</button>'
+ $('add').onclick=()=>editor({})
+ $('clone').onclick=()=>editor({name:current[0],level:level.value,q:$('question').textContent,v:$('viet').textContent,scripts:(modelBank[topics.indexOf(current)*7+level.selectedIndex]||[]).map(part=>part.map(row=>row.join('|')).join('\n')),pairs:[...$('list').querySelectorAll('.entry')].map(el=>el.querySelector('b').textContent+'|'+el.querySelector('small').textContent).join('\n')})
+ for(const x of [...data.drafts,...data.lessons]){
+ const draft=data.drafts.includes(x),el=document.createElement('div');el.className='entry'
+ el.innerHTML='<small>'+esc(draft?'Chờ duyệt · '+x.source:'Đã đăng · '+x.level)+'</small><b>'+esc(x.name)+'</b><p>'+esc(x.q)+'</p><div class="flex"><button class="mint">'+(draft?'Xem và duyệt':'Chỉnh sửa')+'</button><button>Gỡ</button></div>'
+ el.querySelector('button').onclick=()=>editor(x);el.querySelectorAll('button')[1].onclick=()=>{if(confirm('Gỡ đề này?'))saveChange('remove',{id:x.id})}
+ manager.append(el)
+ }
+}
+function editor(x){
+ manager.innerHTML='<h3>Soạn đề luyện nói</h3>'+(x.href&&/^https:\/\//.test(x.href)?'<a href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer">Xem nguồn '+esc(x.source)+'</a> · '+esc(x.date.slice(0,10)):'')+'<label>Chủ đề<input id="tn" maxlength="90"></label><label>Trình độ đề xuất <select id="tl">'+level.innerHTML+'</select></label><label>Câu hỏi tiếng Anh<input id="tq" maxlength="320"></label><label>Nghĩa tiếng Việt<input id="tv" maxlength="350"></label><label>Câu gợi ý, mỗi dòng một cặp Anh | Việt<textarea id="tp" maxlength="4500" placeholder="I have breakfast.|Tôi ăn sáng."></textarea></label><label>Gợi ý trả lời mẫu<textarea id="tm" maxlength="1400"></textarea></label><button id="post" class="primary">Lưu và đăng cho lớp</button>'
+ for(const [k,v] of Object.entries({tn:x.name,tl:x.level||level.value,tq:x.q,tv:x.v,tp:x.pairs,tm:x.model}))$(k).value=v||''
+ const forms=document.createElement('details')
+ forms.innerHTML='<summary>Bài mẫu theo 4 mức (tùy chọn)</summary><p>Mỗi dòng một câu Anh | Việt. Nếu bỏ trống, học sinh sẽ thấy khung chuyển ý và từ gợi ý.</p>'+bands.map((name,i)=>'<label>'+name+'<textarea rows="4" maxlength="3800" id="sc'+i+'"></textarea></label>').join('')
+ $('post').before(forms)
+ bands.forEach((_,i)=>$('sc'+i).value=x.scripts?.[i]||'')
+ $('post').onclick=()=>{
+ const scripts=bands.map((_,i)=>$('sc'+i).value.trim())
+ if(scripts.some(s=>s&&s.split('\n').some(r=>r.split('|').length!==2||r.split('|').some(v=>!v.trim()))))return notice('Mỗi dòng bài mẫu cần câu tiếng Anh và nghĩa tiếng Việt ngăn bằng |.')
+
+ const [name,l,q,v,pairs,model]=['tn','tl','tq','tv','tp','tm'].map(k=>$(k).value.trim())
+ if(!name||!q||!v||/[|]/.test(q+v)||pairs.includes(';')||pairs.split('\n').some(row=>row.split('|').length!==2||row.split('|').some(t=>!t.trim())))return notice('Điền đủ tên, đề và nghĩa. Mỗi dòng gợi ý cần một dấu | giữa Anh và Việt. Không dùng dấu chấm phẩy.')
+ saveChange('lesson',{lesson:{...x,id:x.id||idNew(),name,level:l,q,v,pairs,model,scripts}})
+ }
+}
+function classes_(d){
+ return [{id:'main',title:d.mainTitle||'Lớp chính',names:d.names||[]},...(d.groups||[])]
+}
+function saveClass_(d,p){
+ const title=String(p.title||'').trim(),names=p.names.map(n=>n.trim()).filter(Boolean)
+ const norm=s=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase()
+ if(!title||title.length>70)throw Error('Nhập tên lớp tối đa 70 ký tự.')
+ if(classes_(d).some(c=>c.id!==p.id&&norm(c.title)===norm(title)))throw Error('Tên lớp đã tồn tại.')
+ if(new Set(names.map(norm)).size!==names.length||names.some(n=>n.length>120))throw Error('Tên quá dài hoặc trùng trong cùng lớp. Thêm ký hiệu phân biệt cho hai bạn trùng tên.')
+ if(p.id==='main'){d.names=names;d.mainTitle=title;return}
+ if(!d.groups)d.groups=[]
+ if(!/^[a-z0-9-]{12,80}$/i.test(p.id))throw Error('Mã lớp không hợp lệ.')
+ const old=d.groups.find(g=>g.id===p.id)
+ if(old && !p.create)Object.assign(old,{title,names})
+ else if(!old&&p.create)d.groups.push({id:p.id,title,names})
+ else throw Error('Danh sách đã thay đổi. Hãy đồng bộ lại.')
+}
+var selectedGroup='main',workGroup=''
+function groupOptions(arr){return arr.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.title)+' · '+g.names.length+' học sinh</option>').join('')}
+function roster(){
+ const groups=classes_(data),g=groups.find(x=>x.id===selectedGroup)||groups[0]
+ selectedGroup=g.id
+ const link=(gas?data.url:location.href.split(/[?#]/)[0]+'?role=student')+'&lop='+encodeURIComponent(g.id)
+ manager.innerHTML='<div class="row"><b>Link chung của lớp</b><button class="primary" id="addGroup">+ Tạo lớp</button></div><label class="select"><select style="padding:12px;appearance:auto" aria-label="Chọn lớp" id="pickClass">'+groupOptions(groups)+'</select></label><div id="linkArea" class="hint"><strong id="linkTitle"></strong><input readonly aria-label="Đường dẫn lớp" id="share"><div class="flex"><button class="primary" id="copy">Sao chép link lớp</button><button class="outline" id="tryStudent">Mở thử</button></div><small id="shareHint"></small></div><label>Tên lớp<input id="groupTitle" maxlength="70" placeholder="Ví dụ: Movers 5A"></label><label>Danh sách lớp · Mỗi dòng một họ tên<textarea id="names" rows="6"></textarea></label><small>Học sinh dùng cùng một link và nhập đúng tên trong lớp. Nếu có hai bạn trùng tên trong cùng lớp, thêm ký hiệu phân biệt.</small><div class="controls"><button class="primary" id="storeNames">Lưu lớp</button><button id="cancelClass" hidden>Hủy</button></div>'
+ $('linkTitle').textContent=g.title
+ $('shareHint').textContent=gas?'Gửi một lần vào nhóm lớp. Sửa tên lớp hoặc danh sách vẫn giữ nguyên link.':'Chỉ thử trên trình duyệt này. Để dùng chung nhiều máy, triển khai bản Apps Script.'
+ $('share').value=link;$('pickClass').value=g.id;$('names').value=g.names.join('\n');$('groupTitle').value=g.title
+ let adding=false
+ $('pickClass').onchange=e=>{selectedGroup=e.target.value;notice('');roster()}
+ $('addGroup').onclick=()=>{adding=true;$('linkArea').hidden=true;$('pickClass').disabled=true;$('addGroup').hidden=true;$('cancelClass').hidden=false;$('names').value='';$('groupTitle').value='';$('groupTitle').focus();notice('Nhập tên lớp và danh sách, sau đó lưu để nhận link chung.')}
+ $('cancelClass').onclick=()=>{notice('');roster()}
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);notice('Đã sao chép link chung của '+g.title+'.')}catch{$('share').select();notice('Đã chọn link. Nhấn Ctrl+C hoặc chọn Sao chép.')}}
+ $('tryStudent').onclick=()=>window.open(link,'_blank','noopener,noreferrer')
+ $('storeNames').onclick=async()=>{
+ const id=adding?(window.crypto?.randomUUID?.()||idNew()):g.id
+ const payload={id,title:$('groupTitle').value.trim(),names:$('names').value.split('\n').map(n=>n.trim()).filter(Boolean),create:adding}
+ try{saveClass_({names:data.names,mainTitle:data.mainTitle,groups:(data.groups||[]).map(c=>({...c}))},payload)}catch(err){return notice(err.message)}
+ selectedGroup=id
+ await saveChange('class',payload,'Đã lưu '+payload.title+'. Dùng nút Sao chép link lớp để gửi vào nhóm.')
+ if(!classes_(data).some(c=>c.id===id))selectedGroup=g.id
+ }
+}
+function inbox(){
+ manager.innerHTML='<div class="row"><b>'+data.work.length+' bài đã nhận</b><button class="mint" id="reload">Làm mới</button></div>'
+ $('reload').onclick=()=>saveChange('load',{},'Đã cập nhật bài nộp.')
+ const groups=classes_(data)
+ manager.insertAdjacentHTML('beforeend','<select style="appearance:auto;padding:10px" id="filterGroup" aria-label="Lọc bài theo lớp"><option value="">Tất cả các lớp</option>'+groupOptions(groups)+'</select>')
+ if(!groups.some(g=>g.id===workGroup))workGroup=''
+ $('filterGroup').value=workGroup;$('filterGroup').onchange=e=>{workGroup=e.target.value;inbox()}
+ data.work.filter(w=>!workGroup||(w.groupId||'main')===workGroup).forEach(w=>{
+ let el=document.createElement('details')
+ el.innerHTML='<summary>'+esc(groups.find(g=>g.id===(w.groupId||'main'))?.title||w.groupTitle||'Lớp chính')+' · '+esc(w.name)+' · '+esc(w.level)+' · '+(w.score==null?'Chờ chấm':esc(w.score)+'/10')+'</summary><small>'+new Date(w.time).toLocaleString('vi-VN')+'</small><p>'+esc(w.q)+'</p><p>'+esc(w.text)+'</p>'+(w.url?'<a target="_blank" rel="noopener" href="'+esc(w.url)+'">Nghe bản ghi trên Drive</a>':w.audio?'<audio controls></audio>':'')+'<label>Điểm /10<input type="number" min="0" max="10" step="0.1"></label><label>Nhận xét<textarea maxlength="1500"></textarea></label><button class="primary">Lưu điểm</button>'
+ if(el.querySelector('audio'))el.querySelector('audio').src='data:'+w.type+';base64,'+w.audio
+ const score=el.querySelector('input'),note=el.querySelector('textarea');score.value=w.score??'';note.value=w.note||''
+ el.querySelector('button').onclick=()=>{if(score.value===''||!score.checkValidity())return notice('Nhập điểm từ 0 đến 10.');saveChange('mark',{id:w.id,score:+score.value,note:note.value})}
+ manager.append(el)
+ })
+}
+function settings(){
+ let t={...data.theme}
+ manager.innerHTML='<label>Tên trên logo<input id="brand" maxlength="35" placeholder="SpeakUp"></label><div id="styles"></div><div class="fields" id="colors"></div><label>Ảnh nền trang (JPG, PNG, WebP)<input id="wall" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="controls"><button id="erase">Bỏ ảnh</button><button id="undo">Về mặc định</button><button class="primary" id="saveTheme">Lưu giao diện</button></div>'
+ $('brand').value=t.brand||'';$('brand').oninput=e=>{t.brand=e.target.value;skin(t)}
+ groups.forEach(([label,sel,base],i)=>{
+ const el=document.createElement('div');el.className='entry fields'
+ el.innerHTML='<label>'+label+'<input type="color"></label><label>Phông chữ<select><option value="">Mặc định</option>'+fonts.map(f=>'<option>'+f+'</option>').join('')+'</select></label><label>Cỡ chữ (px)<input type="number" min="12" max="50" placeholder="Tự động"></label>'
+ el.querySelectorAll('input,select').forEach((c,j)=>{const key=['c','f','s'][j]+i;c.value=t[key]||(j===0?base:'');c.oninput=()=>{t[key]=c.value;skin(t)}})
+ $('styles').append(el)
+ })
+ colors.forEach(([name,sel,base],i)=>{const l=document.createElement('label');l.innerHTML=name+'<input type="color">';const c=l.querySelector('input');c.value=t['b'+i]||base;c.oninput=()=>{t['b'+i]=c.value;skin(t)};$('colors').append(l)})
+ $('wall').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ try{const im=await createImageBitmap(f),canvas=document.createElement('canvas'),k=Math.min(1,1440/Math.max(im.width,im.height));canvas.width=im.width*k;canvas.height=im.height*k;canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);t.bg=canvas.toDataURL('image/jpeg',.78);im.close();skin(t);notice('Đã xem trước ảnh. Bấm Lưu giao diện để áp dụng.')}catch{notice('Không mở được ảnh.')}}
+ $('erase').onclick=()=>{delete t.bg;skin(t);$('wall').value=''}
+ $('undo').onclick=()=>saveChange('theme',{theme:{}})
+ $('saveTheme').onclick=()=>saveChange('theme',{theme:t})
+}
+function syncView(){
+ manager.innerHTML='<p>'+esc(data.report||'Bản thử lưu trên thiết bị này.')+'</p><p>'+(gas?'Bản Apps Script lấy đề từ NASA JPL, BBC Technology và BBC Science mỗi sáng. Hãy duyệt bản dịch và câu mẫu trong Kho bài trước khi đăng. Bài mẫu theo khuôn, không phải đáp án chính thức.':'Lịch cập nhật và chia sẻ giữa các máy cần triển khai bản Apps Script.')+'</p><div class="controls"><button class="mint" id="sync">Đồng bộ</button><button class="primary" id="feed">Lấy đề mới</button></div><p>'+(gas?'Lưu luân phiên 5 bản dữ liệu trên Drive.':'Lưu một bản trước trên trình duyệt.')+' Khôi phục chỉ thay đổi giao diện, danh sách lớp và kho đề, giữ nguyên bài nộp và điểm.</p><button id="restore" class="outline">Khôi phục bản trước</button>'
+ $('sync').onclick=()=>saveChange('load',{},'Đã đồng bộ.')
+ $('feed').disabled=!gas;$('feed').onclick=()=>saveChange('refresh',{},'Xem các đề chờ duyệt trong Kho bài.')
+ $('restore').disabled=!data.hasCopy;$('restore').onclick=()=>{if(confirm('Khôi phục bản ngay trước đó?'))saveChange('restore')}
+}
+let submissionID
+function prepareSubmission(isDemo){
+ $('submitBox').hidden=!who||isDemo;$('attachment').value='';$('receipt').textContent='';$('sendWork').disabled=false;submissionID=idNew()
+}
+$('sendWork').onclick=async()=>{
+ const button=$('sendWork'),receipt=$('receipt')
+ button.disabled=true
+ const block=['retry','next','topic','level','sample','logout','attachment','manual']
+ block.forEach(k=>$(k).disabled=true)
+ try{
+ let blob=$('attachment').files[0]||(blobURL?await (await fetch(blobURL)).blob():null)
+ if(!blob||!blob.size)throw Error('Hãy ghi âm hoặc chọn tệp âm thanh.')
+ if(blob.size>(gas?6291456:1500000))throw Error(gas?'Bản ghi quá 6 MB.':'Bản thử chỉ nhận tối đa 1,5 MB. Hãy thử bản ngắn.')
+ receipt.textContent='Đang nộp…'
+ const audio=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)})
+ const work={id:submissionID,q:$('question').textContent,level:level.value,text:answer.value,type:blob.type.split(';')[0],audio}
+ if(gas)await rpc('submitWork',token,work)
+ else data=await action('submit',{work:{...work,time:Date.now(),name:who,groupId,groupTitle:classes_(data).find(g=>g.id===groupId)?.title}})
+ receipt.textContent=gas?'Đã nộp bài cho giáo viên.':'Đã nộp thử trên máy này. Quay lại thẻ giáo viên và chọn Làm mới.'
+ }catch(err){receipt.textContent=err.message;button.disabled=false}
+ finally{block.forEach(k=>$(k).disabled=k==='sample'&&!current[2])}
+}
+if(gas){
+ loginFace()
+ setInterval(async()=>{if(!who||mode!=='ready'||document.hidden||modal.open)return
+ const old=token
+ try{const updated=await rpc('syncClass',old,data.rev);if(updated&&old===token&&mode==='ready'){Object.assign(data,updated);$('identity').textContent=data.groupTitle+' · Chào '+who+'!';applyData()}}
+ catch(err){if(old===token&&mode==='ready'&&err.message.includes('đăng nhập lại'))signOut()}
+ },120000)
+}else{data=localLoad();if(studentPage)loginFace();else openRoom()}
+if(gas)setInterval(async()=>{
+ if(!token||who||document.hidden||mode!=='ready'||modal.open)return
+ const key=token,rev=data.rev
+ try{
+ const fresh=await rpc('teacherChanges',key,rev)
+ if(!fresh||key!==token||data.rev!==rev||mode!=='ready')return
+ if(panel.open){notice('Có bài hoặc nội dung mới. Sao chép nội dung đang soạn trước khi bấm Đồng bộ.');return}
+ data=fresh;applyData();teacherCount()
+ }catch{}
+},120000)
+function teacherCount(){
+ if(who||studentPage)return
+ $('classCount').textContent=gas?classes_(data).length+' lớp · '+classes_(data).reduce((n,g)=>n+g.names.length,0)+' học sinh · '+data.work.filter(w=>w.score==null).length+' bài chờ chấm':'Bản thử trên máy'
+ const n=data.drafts.length+data.work.filter(w=>w.score==null).length
+ $('teacher').textContent='Giáo viên'+(n?' · '+n:'')
+}
+teacherCount()
+</script></body></html>
